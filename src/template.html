@@ -1,0 +1,787 @@
+<title>GeoCaraxx</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="GeoCaraxx: research, teaching, field courses and tools of PD Dr. Luca Caracciolo, sedimentary petrologist at GeoZentrum Nordbayern, FAU Erlangen-Nürnberg.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Luca Caracciolo","honorificPrefix":"PD Dr.","jobTitle":"Privatdozent, sedimentary petrologist","affiliation":{"@type":"CollegeOrUniversity","name":"Friedrich-Alexander-Universität Erlangen-Nürnberg","department":"GeoZentrum Nordbayern"},"email":"luca.caracciolo@fau.de","sameAs":["https://orcid.org/0000-0001-5275-9834","https://sandstonereservoirs.rocks/"],"knowsAbout":["Sedimentary petrology","Quantitative provenance analysis","Sediment generation","Sediment routing systems","Sandstone diagenesis","Reservoir quality"]}
+</script>
+<style>
+/* Layout: left-aligned editorial column (max 1120px) under a sticky bar; a stratigraphic-column rail
+   doubles as section navigation on wide screens. One loud element: the cross-polarised thin section in the hero.
+   Palette from the Michel-Lévy interference chart: first-order grey ground, sensitive-tint magenta, second-order blue, quartz yellow. */
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface-2:#e2e8ec; --ink:#13212b; --ink-2:#44545f; --line:#c8d1d8;
+  --accent:#9b2c75; --accent-ink:#ffffff; --blue:#22629f; --gold:#8a6105; --pin:#c98a00;
+  --ocean:#dde6ed; --land:#b4c0c9; --grat:#c9d4dc;
+  --stage:#070b0f; --stage-ink:#f4f2ea; --stage-ink-2:#c9cdc9; --stage-accent:#f3c95a;
+  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1820; --surface:#14232e; --surface-2:#1b2f3c; --ink:#e9eef1; --ink-2:#a6b5c0; --line:#2b4151;
+  --accent:#ea86c6; --accent-ink:#220a1a; --blue:#7dbaf2; --gold:#f0c24f; --pin:#f3c95a;
+  --ocean:#0f222e; --land:#2e4759; --grat:#1c3443; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0d1820; --surface:#14232e; --surface-2:#1b2f3c; --ink:#e9eef1; --ink-2:#a6b5c0; --line:#2b4151;
+  --accent:#ea86c6; --accent-ink:#220a1a; --blue:#7dbaf2; --gold:#f0c24f; --pin:#f3c95a;
+  --ocean:#0f222e; --land:#2e4759; --grat:#1c3443; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg)}
+a{color:var(--blue); text-underline-offset:.18em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; line-height:1.08; margin:0; letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.25rem); font-weight:700}
+h3{font-size:1.3rem; font-weight:650; line-height:1.2}
+p{margin:0}
+ul,ol{margin:0; padding:0; list-style:none}
+.wrap{max-width:1120px; margin-inline:auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.band.alt{background:var(--surface)}
+.lede{font-size:1.2rem; color:var(--ink-2); max-width:62ch; margin-top:1rem}
+.head{display:grid; gap:.25rem; margin-bottom:2.5rem}
+.kicker{font-size:.95rem; color:var(--accent); font-weight:600}
+.small{font-size:.9rem; color:var(--ink-2)}
+.mono{font-family:var(--mono); font-size:.82rem; font-variant-numeric:tabular-nums}
+.btn{display:inline-flex; align-items:center; gap:.5rem; font:600 1rem/1 var(--body); padding:.8rem 1.15rem; border-radius:var(--r); border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); text-decoration:none; cursor:pointer}
+.btn:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+/* header */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:60px}
+.brand{font:750 1.35rem/1 var(--display); color:var(--ink); text-decoration:none; letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.nav{display:flex; gap:1.35rem}
+.nav a{color:var(--ink); text-decoration:none; font-weight:550; font-size:.95rem; padding-block:.4rem}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--accent)}
+.menu{display:none; font:600 .95rem var(--body); background:none; border:1.5px solid var(--line); color:var(--ink); border-radius:var(--r); padding:.5rem .8rem; cursor:pointer}
+@media (max-width:900px){
+  .menu{display:block}
+  .nav{position:absolute; left:0; right:0; top:100%; flex-direction:column; gap:0; background:var(--surface); border-bottom:1px solid var(--line); padding:.5rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px))}
+  .nav:not(.open){display:none}
+  .nav a{padding:.7rem 0; border-bottom:1px solid var(--line)}
+}
+
+/* strat column rail */
+.rail{position:fixed; left:max(14px,env(safe-area-inset-left,0px)); top:50%; transform:translateY(-50%); z-index:15; width:46px; display:none; border:1.5px solid var(--ink); background:var(--surface)}
+@media (min-width:1400px){ .rail{display:block} }
+.rail a{display:block; position:relative; height:var(--h,34px); border-bottom:1.5px solid var(--ink); color:var(--ink-2)}
+.rail a:last-child{border-bottom:0}
+.rail a span{position:absolute; left:calc(100% + 10px); top:50%; transform:translateY(-50%); white-space:nowrap; font:600 .8rem var(--body); color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:.2rem .5rem; border-radius:4px; opacity:0; pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span,.rail a.on span{opacity:1}
+.rail a.on{background-color:color-mix(in srgb,var(--accent) 28%,var(--surface)); color:var(--ink)}
+.l-sand{background-image:radial-gradient(currentColor 1px,transparent 1.4px); background-size:7px 7px}
+.l-mud{background-image:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 6px)}
+.l-lime{background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px); background-size:14px 9px}
+.l-cong{background-image:radial-gradient(circle,transparent 2.4px,currentColor 2.6px,transparent 3.4px); background-size:12px 11px}
+.l-evap{background-image:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 7px)}
+.l-xbed{background-image:repeating-linear-gradient(-25deg,currentColor 0 1px,transparent 1px 8px)}
+.l-base{background-image:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,currentColor 0 1px,transparent 1px 9px)}
+
+/* hero: thin section */
+.hero{position:relative; background:var(--stage); color:var(--stage-ink); overflow:hidden; isolation:isolate}
+.hero canvas{position:absolute; inset:0; width:100%; height:100%; z-index:-2}
+.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(7,11,15,.94) 0%,rgba(7,11,15,.82) 38%,rgba(7,11,15,.25) 72%,rgba(7,11,15,.1) 100%)}
+.hero .wrap{padding-block:clamp(4rem,10vw,7.5rem) clamp(5.5rem,10vw,7rem)}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem); font-weight:800; letter-spacing:-.03em; max-width:12ch}
+.hero .who{font-size:1.2rem; color:var(--stage-ink-2); max-width:54ch; margin-top:1.5rem}
+.hero .who strong{color:var(--stage-ink); font-weight:650}
+.hero .cta{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem}
+.hero .btn{background:var(--stage-accent); border-color:var(--stage-accent); color:var(--stage)}
+.hero .btn:hover{background:var(--stage-ink); border-color:var(--stage-ink); color:var(--stage)}
+.hero .btn.ghost{background:transparent; color:var(--stage-ink); border-color:var(--stage-ink-2)}
+.hero .btn.ghost:hover{background:var(--stage-ink); color:var(--stage)}
+.stagectl{position:absolute; right:max(16px,env(safe-area-inset-right,0px)); bottom:16px; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; background:rgba(7,11,15,.8); border:1px solid rgba(244,242,234,.25); border-radius:var(--r); padding:.5rem .75rem; font-size:.82rem; color:var(--stage-ink-2); max-width:calc(100% - 32px)}
+.stagectl label{display:flex; align-items:center; gap:.5rem}
+.stagectl input[type=range]{width:130px; accent-color:var(--stage-accent)}
+.stagectl button{font:600 .82rem var(--body); background:transparent; color:var(--stage-ink); border:1px solid rgba(244,242,234,.4); border-radius:4px; padding:.3rem .55rem; cursor:pointer}
+.stagectl button[aria-pressed="true"]{background:var(--stage-accent); color:var(--stage); border-color:var(--stage-accent)}
+.stagectl output{font-family:var(--mono); min-width:3.2ch; text-align:right}
+@media (max-width:640px){ .hero::after{background:rgba(7,11,15,.8)} .hero .wrap{padding-bottom:1.5rem} .stagectl{position:static; margin:0 max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px)); max-width:none} }
+
+/* atlas */
+.atlas{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:start}
+@media (max-width:860px){ .atlas{grid-template-columns:minmax(0,1fr)} }
+.globe-box{position:relative; aspect-ratio:1; max-width:560px; width:100%; margin-inline:auto}
+.globe-box canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab}
+.globe-box canvas.drag{cursor:grabbing}
+.filters{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem}
+.chip{font:600 .9rem var(--body); padding:.45rem .85rem; border-radius:999px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.pincard{border-top:3px solid var(--pin); background:var(--surface); padding:1.25rem 1.25rem 1.4rem; min-height:15rem}
+.band.alt .pincard{background:var(--bg)}
+.pincard h3{margin:.35rem 0 .6rem}
+.pincard ul{margin-top:.85rem; display:grid; gap:.4rem; font-size:.95rem}
+.pincard li{padding-left:1rem; position:relative}
+.pincard li::before{content:""; position:absolute; left:0; top:.65em; width:6px; height:6px; border-radius:50%; background:var(--pin)}
+.pincard h4{font:650 .9rem var(--body); margin:1rem 0 0; color:var(--ink-2)}
+.sitelists{margin-top:1.5rem; display:grid; gap:1rem}
+.sitelists h4{font:650 .9rem var(--body); margin:0 0 .5rem; color:var(--ink-2)}
+.sitelists ul{display:flex; flex-wrap:wrap; gap:.4rem}
+.legend{display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; justify-content:center; font-size:.85rem; color:var(--ink-2); margin-top:.75rem}
+.legend i{display:inline-block; width:10px; height:10px; margin-right:.4rem; vertical-align:-1px}
+.legend .lr{background:var(--pin); border-radius:50%} .legend .lt{background:var(--blue)} .legend .li{width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:10px solid var(--accent)}
+.site{font:500 .85rem var(--body); background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:4px; padding:.3rem .55rem; cursor:pointer; text-align:left}
+.site:hover{border-color:var(--ink)}
+.site[aria-pressed="true"]{background:var(--pin); border-color:var(--pin); color:#1a1300}
+
+/* research */
+.profile{overflow-x:auto; margin-top:.5rem; border:1px solid var(--line); background:var(--bg); border-radius:var(--r)}
+.profile svg{display:block; min-width:680px; width:100%; height:auto}
+.s-crust{fill:var(--land)} .s-core{fill:color-mix(in srgb,var(--accent) 55%,var(--land))} .s-sea{fill:color-mix(in srgb,var(--blue) 35%,var(--bg))}
+.s-sed1{fill:color-mix(in srgb,var(--pin) 55%,var(--bg))} .s-sed2{fill:color-mix(in srgb,var(--pin) 30%,var(--land))} .s-river{fill:none; stroke:var(--blue); stroke-width:3}
+.s-line{fill:none; stroke:var(--ink); stroke-width:1.5} .s-arrow{fill:none; stroke:var(--ink); stroke-width:2}
+.s-mark circle{fill:var(--surface); stroke:var(--ink); stroke-width:2; cursor:pointer}
+.s-mark text{font:700 17px var(--body); fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.s-mark.on circle{fill:var(--accent); stroke:var(--accent)} .s-mark.on text{fill:var(--accent-ink)}
+.s-lab{font:600 13px var(--body); fill:var(--ink-2)}
+.st-row{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem}
+.st-btn{display:inline-flex; align-items:center; gap:.5rem; font:600 .92rem var(--body); padding:.5rem .8rem .5rem .5rem; border:1.5px solid var(--line); border-radius:999px; background:transparent; color:var(--ink); cursor:pointer}
+.st-n{display:grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--surface-2); font-size:.85rem}
+.st-btn[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--bg)}
+.st-btn[aria-pressed="true"] .st-n{background:var(--accent); color:var(--accent-ink)}
+.st-panel{margin-top:1.75rem; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1rem clamp(1.5rem,4vw,3.5rem)}
+.st-panel h3{grid-column:1/-1; font-size:1.7rem}
+.st-panel p{max-width:62ch}
+.st-panel dl{margin:0; display:grid; gap:1rem; align-content:start}
+.st-panel dt{font-weight:650; font-size:.9rem; color:var(--ink-2)} .st-panel dd{margin:.2rem 0 0; font-size:.95rem}
+.reflist{display:grid; gap:.3rem}
+@media (max-width:760px){ .st-panel{grid-template-columns:minmax(0,1fr)} }
+.statement{margin-top:4rem; border-top:2px solid var(--ink); padding-top:2rem; max-width:74ch}
+.statement .st-h{font-size:1.7rem; margin-bottom:1rem}
+.statement p{margin-top:1rem}
+.statement h3{margin-top:2.25rem} .statement h4{font:650 1.1rem var(--body); margin:1.75rem 0 0}
+.statement ul{margin-top:.75rem; display:grid; gap:.6rem; padding-left:1.1rem; list-style:disc}
+.statement summary{cursor:pointer; font-weight:650; margin-top:1.5rem; padding:.7rem 1rem; border:1.5px solid var(--ink); border-radius:var(--r); display:inline-block; list-style:none}
+.statement summary::-webkit-details-marker{display:none}
+.statement details[open] summary{background:var(--ink); color:var(--bg)}
+.quote{font:600 clamp(1.35rem,2.6vw,1.9rem)/1.3 var(--display); max-width:30ch; margin:0 0 2.5rem; border-left:4px solid var(--accent); padding-left:1.25rem}
+
+/* teaching */
+.platforms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem}
+@media (max-width:980px){ .platforms{grid-template-columns:minmax(0,1fr)} }
+.plat{display:grid; grid-template-rows:auto auto 1fr auto; gap:1rem; background:var(--surface); border:1px solid var(--line); border-top:5px solid var(--c); border-radius:var(--r); padding:1.4rem; min-width:0}
+.plat .lvl{font-size:.88rem; color:var(--ink-2)}
+.plat h3{font-size:1.55rem; margin-top:.2rem}
+.plat ol{display:grid; gap:.3rem; align-content:start; font-size:.95rem; counter-reset:m -1}
+.plat ol.from1{counter-reset:m 0}
+.plat ol li{counter-increment:m; display:grid; grid-template-columns:1.7rem 1fr; gap:.25rem}
+.plat ol li::before{content:counter(m); font-family:var(--mono); font-size:.8rem; color:var(--ink-2); padding-top:.2em}
+.plat .feat{font-size:.9rem; color:var(--ink-2)}
+.plat .go{display:grid; gap:.5rem}
+.plat .btn{justify-content:center}
+.access{margin-top:1.5rem; padding:1rem 1.25rem; border-left:4px solid var(--blue); background:var(--surface); font-size:.95rem; max-width:80ch}
+.cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem clamp(1.5rem,4vw,3.5rem); margin-top:3.5rem}
+@media (max-width:760px){ .cols{grid-template-columns:minmax(0,1fr)} }
+.cols h3{margin-bottom:.75rem}
+.plain li{padding:.5rem 0; border-bottom:1px solid var(--line); font-size:.97rem}
+.plain li span{color:var(--ink-2)}
+
+/* field */
+.pano{margin:0}
+.pano img{display:block; width:100%; height:auto; border-radius:var(--r)}
+.pano figcaption{font-size:.85rem; color:var(--ink-2); margin-top:.5rem; max-width:80ch}
+.facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-block:2rem}
+@media (max-width:760px){ .facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.facts div{background:var(--bg); padding:1rem 1.1rem}
+.band.alt .facts div{background:var(--surface)}
+.facts dt{font-size:.85rem; color:var(--ink-2)} .facts dd{margin:.15rem 0 0; font:650 1.15rem/1.25 var(--display)}
+.days{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem}
+@media (max-width:980px){ .days{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .days{grid-template-columns:minmax(0,1fr)} }
+.days h3{font-size:1.1rem; margin-bottom:.4rem} .days p{font-size:.95rem; color:var(--ink-2)}
+.days li{border-top:2px solid var(--ink); padding-top:.75rem}
+
+/* school */
+.editions{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-top:2px solid var(--ink); margin-block:2rem}
+@media (max-width:860px){ .editions{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.editions li{padding:.9rem .9rem 1rem 0; border-bottom:1px solid var(--line)}
+.editions b{display:block; font:700 1.5rem/1 var(--display)} .editions span{font-size:.9rem; color:var(--ink-2)}
+.flyers{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.75rem; margin-top:2rem}
+@media (max-width:760px){ .flyers{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.flyers img{display:block; width:100%; aspect-ratio:520/740; object-fit:cover; border:1px solid var(--line)}
+.faculty{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem 2rem}
+@media (max-width:640px){ .faculty{grid-template-columns:minmax(0,1fr)} }
+
+/* tools */
+.tools{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(1.5rem,4vw,3.5rem)}
+@media (max-width:760px){ .tools{grid-template-columns:minmax(0,1fr)} }
+.tools li{padding:1.1rem 0; border-top:1px solid var(--line); display:grid; gap:.3rem}
+.tools p{font-size:.95rem; color:var(--ink-2)}
+.tag{justify-self:start; font:600 .78rem var(--body); padding:.15rem .5rem; border-radius:4px; border:1px solid var(--line); color:var(--ink-2)}
+.tag.live{border-color:var(--blue); color:var(--blue)}
+
+/* publications */
+.pubctl{display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; align-items:center; margin-bottom:1.5rem}
+.pubctl input[type=search]{font:1rem var(--body); padding:.65rem .8rem; border:1.5px solid var(--line); border-radius:var(--r); background:var(--surface); color:var(--ink); width:min(100%,24rem)}
+.pubctl label{display:flex; align-items:center; gap:.4rem; font-size:.95rem}
+.pubyear{display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:0 1rem; border-top:1px solid var(--line); padding-block:1rem}
+@media (max-width:640px){ .pubyear{grid-template-columns:minmax(0,1fr)} }
+.pubyear h3{font:700 1.5rem var(--display); color:var(--ink-2)}
+.pubyear.wide{grid-template-columns:minmax(0,1fr); gap:.75rem; border-top:2px solid var(--ink); margin-top:1.5rem}
+.pubyear ol{display:grid; gap:.7rem; font-size:.95rem}
+.pubyear li{max-width:82ch; overflow-wrap:anywhere}
+.doi{font-family:var(--mono); font-size:.78rem; white-space:normal}
+.pubnote{display:inline-block; font-size:.8rem; color:var(--gold); font-weight:600}
+
+/* about */
+.about{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:2rem clamp(1.5rem,5vw,4rem)}
+@media (max-width:860px){ .about{grid-template-columns:minmax(0,1fr)} }
+.about p + p{margin-top:1rem}
+.path li{display:grid; grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.7rem 0; border-top:1px solid var(--line); font-size:.97rem}
+.path time{font-family:var(--mono); font-size:.82rem; color:var(--ink-2); padding-top:.2em}
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:2.5rem}
+@media (max-width:760px){ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.metrics div{background:var(--surface); padding:1.1rem}
+.band:not(.alt) .metrics div{background:var(--bg)}
+.metrics dd{margin:0; font:750 2rem/1 var(--display); font-variant-numeric:tabular-nums} .metrics dt{font-size:.88rem; color:var(--ink-2); margin-top:.35rem}
+
+/* contact + footer */
+.contact{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem}
+@media (max-width:760px){ .contact{grid-template-columns:minmax(0,1fr)} }
+.contact h3{font-size:1rem; color:var(--ink-2); font-family:var(--body); margin-bottom:.4rem}
+.email{font:600 1.15rem var(--mono); user-select:all; overflow-wrap:anywhere}
+.copy{margin-top:.6rem; font:600 .85rem var(--body); background:transparent; border:1.5px solid var(--line); color:var(--ink); border-radius:var(--r); padding:.35rem .7rem; cursor:pointer}
+footer{border-top:1px solid var(--line); padding-block:2rem; font-size:.88rem; color:var(--ink-2)}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Geo<span>Caraxx</span></a>
+    <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#atlas">Atlas</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#field">Field</a><a href="#school">School</a><a href="#tools">Tools</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Stratigraphic column of this page">
+  <a href="#top" class="l-xbed" style="--h:38px"><span>Thin section</span></a>
+  <a href="#atlas" class="l-sand" style="--h:44px"><span>Atlas</span></a>
+  <a href="#research" class="l-cong" style="--h:40px"><span>Research</span></a>
+  <a href="#teaching" class="l-lime" style="--h:54px"><span>Teaching</span></a>
+  <a href="#field" class="l-sand" style="--h:34px"><span>Field course</span></a>
+  <a href="#school" class="l-xbed" style="--h:34px"><span>School</span></a>
+  <a href="#tools" class="l-evap" style="--h:28px"><span>Tools</span></a>
+  <a href="#publications" class="l-mud" style="--h:48px"><span>Publications</span></a>
+  <a href="#about" class="l-lime" style="--h:32px"><span>About</span></a>
+  <a href="#contact" class="l-base" style="--h:30px"><span>Contact</span></a>
+</nav>
+
+<main>
+<section class="hero" id="top" aria-labelledby="h1">
+  <canvas id="ts" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 id="h1">The Earth keeps its records in sand.</h1>
+    <p class="who">I am <strong>Luca Caracciolo</strong>, a sedimentary petrologist at GeoZentrum Nordbayern, FAU Erlangen-Nürnberg. I read the composition and texture of sediments to reconstruct mountain belts, rivers and climates, and to predict the rocks that store heat, water and CO₂.</p>
+    <div class="cta"><a class="btn" href="#atlas">Explore the research atlas</a><a class="btn ghost" href="#teaching">Go to the learning platforms</a></div>
+  </div>
+  <div class="stagectl" role="group" aria-label="Microscope controls for the background illustration">
+    <label for="stage">Rotate the stage <input type="range" id="stage" min="0" max="180" value="32" step="1"></label><output id="stageOut" for="stage">32°</output>
+    <button type="button" id="xpl" aria-pressed="true">Crossed polars</button><button type="button" id="ppl" aria-pressed="false">Plane light</button>
+  </div>
+</section>
+
+<section class="band" id="atlas" aria-labelledby="h-atlas">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Research atlas</p>
+      <h2 id="h-atlas">Where the sand comes from</h2>
+      <p class="lede">@@NR@@ research regions, @@NI@@ regions of industry work and the places where I teach and train. Drag the globe, or pick a place. Markers show regions, not sampling sites.</p>
+    </div>
+    <div class="atlas">
+      <div>
+        <div class="globe-box"><canvas id="globe" role="img" aria-label="Rotating globe with markers at research regions, industry project regions and teaching locations. The same places are listed as buttons next to it."></canvas></div>
+        <p class="legend"><span><i class="lr"></i>Research</span><span><i class="li"></i>Industry projects</span><span><i class="lt"></i>Teaching and training</span></p>
+      </div>
+      <div>
+        <div class="filters" role="group" aria-label="Filter places">
+          <button type="button" class="chip" data-layer="all" aria-pressed="true">All places</button>
+          <button type="button" class="chip" data-layer="research" aria-pressed="false">Research</button>
+          <button type="button" class="chip" data-layer="industry" aria-pressed="false">Industry projects</button>
+          <button type="button" class="chip" data-layer="teaching" aria-pressed="false">Teaching and training</button>
+        </div>
+        <div class="pincard" id="pincard" aria-live="polite"></div>
+        <div class="sitelists">
+          <div data-group="research"><h4>Research</h4><ul>@@SITES_R@@</ul></div>
+          <div data-group="industry"><h4>Industry projects</h4><ul>@@SITES_I@@</ul></div>
+          <div data-group="teaching"><h4>Teaching and training</h4><ul>@@SITES_T@@</ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="research" aria-labelledby="h-research">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Research</p>
+      <h2 id="h-research">From mountain belt to reservoir</h2>
+      <p class="lede">Sedimentary petrology decodes the composition and texture of sediments into quantitative constraints on the processes that shaped the Earth's surface and its deeper crust. It reads upward into the history of the source and downward into burial, and it can be run forward to predict.</p>
+    </div>
+    <p class="quote">Every sand grain carries a signature of its source, of the crustal level it was exhumed from, and of its journey to burial.</p>
+    <div class="profile">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Cross-section from a mountain belt through a river and coast to a sedimentary basin, with six numbered stations that match the buttons below.">
+        <path class="s-crust" d="M0 330V150l60-30 50-62 40 36 40-56 50 70 60 42 300 35 400 65v80z"/>
+        <path class="s-core" d="M118 330c-6-70 14-150 62-190 30 20 58 100 62 190z"/>
+        <path class="s-sed2" d="M300 150l300 35 400 65v80H690L360 205z"/>
+        <path class="s-sed1" d="M300 150l300 35 400 65v38L620 232 330 168z"/>
+        <path class="s-sea" d="M600 185h400v65z"/>
+        <path class="s-line" d="M0 150l60-30 50-62 40 36 40-56 50 70 60 42 300 35 400 65"/>
+        <path class="s-river" d="M232 104c40 28 60 34 110 44s150 16 258 37"/>
+        <path class="s-arrow" d="M180 300V205m-9 12l9-12 9 12"/>
+        <path class="s-line" d="M880 172v136m-14-136h28"/>
+        <text class="s-lab" x="20" y="24">Source</text><text class="s-lab" x="400" y="24">Transfer</text><text class="s-lab" x="700" y="24">Sink and burial</text>
+        <g class="s-mark on" data-st="1"><circle cx="180" cy="180" r="17"/><text x="180" y="181">1</text></g>
+        <g class="s-mark" data-st="2"><circle cx="246" cy="76" r="17"/><text x="246" y="77">2</text></g>
+        <g class="s-mark" data-st="3"><circle cx="440" cy="136" r="17"/><text x="440" y="137">3</text></g>
+        <g class="s-mark" data-st="4"><circle cx="640" cy="166" r="17"/><text x="640" y="167">4</text></g>
+        <g class="s-mark" data-st="5"><circle cx="760" cy="262" r="17"/><text x="760" y="263">5</text></g>
+        <g class="s-mark" data-st="6"><circle cx="930" cy="296" r="17"/><text x="930" y="297">6</text></g>
+      </svg>
+    </div>
+    <div class="st-row" role="group" aria-label="Stations along the sediment routing system">@@ST_BTN@@</div>
+    @@ST_PANELS@@
+    @@STATEMENT@@
+  </div>
+</section>
+
+<section class="band" id="teaching" aria-labelledby="h-teaching">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Teaching</p>
+      <h2 id="h-teaching">Three courses, three learning platforms</h2>
+      <p class="lede">Each lecture course at FAU has its own platform: modules that follow the lectures, self-assessment quizzes, weekly assignments, exam practice and podcast episodes. Text is in English, with German on the main pages.</p>
+    </div>
+    <div class="platforms">
+      <article class="plat" style="--c:var(--pin)">
+        <div><p class="lvl">BSc course, Sandstone Petrography (AS I)</p><h3>Sedimentary Petrology</h3></div>
+        <p>Composition, provenance and diagenesis of siliciclastic sediments, from the tectonic setting of the source to reservoir quality.</p>
+        <ol>
+          <li>Course skeleton: source to sink</li><li>Tectonic controls</li><li>Climate</li><li>Lithology and framework grains</li><li>Sediment transport</li><li>Sandstone diagenesis, in five parts</li>
+        </ol>
+        <div class="go"><p class="feat">Quizzes, two podcast episodes, assignments with interactive infographics, practice exams and a glossary.</p>
+        <a class="btn" href="https://caraxxhub.github.io/Sedimentary-Petrology/" target="_blank" rel="noopener">Sign in to Sedimentary Petrology</a></div>
+      </article>
+      <article class="plat" style="--c:var(--blue)">
+        <div><p class="lvl">MSc course, Seismo- und Sequenzstratigraphie (AS-F1 / GT-F1)</p><h3>Sequence Stratigraphy</h3></div>
+        <p>Why depositional systems move basinward or landward, from accommodation and supply to surfaces, systems tracts and Wheeler diagrams.</p>
+        <ol>
+          <li>Course skeleton</li><li>Why shorelines move</li><li>History and basic concepts</li><li>Controlling factors</li><li>Lithostratigraphy vs sequence stratigraphy</li><li>Sequence stratigraphic surfaces</li>
+        </ol>
+        <div class="go"><p class="feat">Weekly assignments in a core and an extended version, and a drawing tool for Wheeler diagrams.</p>
+        <a class="btn" href="https://caraxxhub.github.io/sequence-stratigraphy/" target="_blank" rel="noopener">Sign in to Sequence Stratigraphy</a></div>
+      </article>
+      <article class="plat" style="--c:var(--accent)">
+        <div><p class="lvl">MSc course, with Prof. Dr. Michael Joachimski</p><h3>Sedimentary Geochemistry</h3></div>
+        <p>Isotope geochemistry and palaeoenvironmental reconstruction from sedimentary archives, taught through the great extinctions.</p>
+        <ol class="from1">
+          <li>Introduction to isotopes</li><li>Carbon and oxygen isotopes</li><li>Carbonate diagenesis</li><li>Clumped isotopes and the Late Ordovician extinction</li><li>Boron isotopes and the end-Permian extinction</li>
+        </ol>
+        <div class="go"><p class="feat">Five podcast episodes and exam simulations. Modules on strontium, neodymium, uranium and trace elements follow later in the term.</p>
+        <a class="btn" href="https://caraxxhub.github.io/sedimentary-geochemistry/" target="_blank" rel="noopener">Sign in to Sedimentary Geochemistry</a></div>
+      </article>
+    </div>
+    <p class="access"><strong>Access for enrolled students.</strong> Nothing changes: you sign in on each platform with the FAU IdM or Teams address you are enrolled with, as before. GeoCaraxx only links to the platforms and holds no accounts. Podcast audio is AI-generated from scripts I write. If you teach or study elsewhere and want access, write to me.</p>
+
+    <div class="cols">
+      <div>
+        <h3>Courses at FAU since 2016</h3>
+        <ul class="plain">
+          <li>Sedimentary petrology</li><li>Sequence stratigraphy</li><li>Geochemistry of siliciclastic sediments</li><li>Diagenesis of siliciclastic rocks</li><li>Analytical methods in clastic diagenesis</li><li>Contribution to the MSc programme GeoThermie/GeoEnergie <span>(Geothermie-Allianz Bayern)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Supervision</h3>
+        <ul class="plain">
+          <li>Stefan Liedel, doctoral thesis, ongoing <span>Numerical models for sediment generation and transfer in active tectonic regions: Colombia and Calabria</span></li>
+          <li>Dr. Meike Janßen, 2024 <span>Experimental diagenesis: calcite mineral fixing in sand samples and application to carbon capture and storage</span></li>
+          <li>Dr. Domenico Ravidà, 2021, co-supervised <span>Continental Permian–Triassic successions in southeast Germany</span></li>
+          <li>Dr. Amelie Feder, 2020, co-supervised <span>Fluvio-aeolian interaction and early diagenesis, Sossusvlei, Namibia</span></li>
+          <li>Dr. Saturnina Henares, 2016, co-supervised at Granada <span>Diagenetically induced heterogeneity in Triassic red beds</span></li>
+          <li>16 MSc and BSc theses at FAU <span>from Namibia and Colombia to the Bavarian Triassic</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:1.5rem">Thinking about an MSc or doctoral project in sedimentary petrology, provenance or diagenesis? Send a CV and a short note on what interests you.</p>
+  </div>
+</section>
+
+<section class="band alt" id="field" aria-labelledby="h-field">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Field course</p>
+      <h2 id="h-field">Almería and Guadix basins, 15–24 March 2027</h2>
+      <p class="lede">Basin analysis and sequence stratigraphy in the Neogene basins of the Betic Cordillera. Students learn to read stratigraphic architecture straight from outcrop, in clastic successions that are reservoir analogues.</p>
+    </div>
+    <figure class="pano">
+      <img src="assets/tabernas-panorama.jpg" width="2000" height="328" alt="Annotated south to north panorama of the Tabernas Basin showing alluvial fan, delta and patch-reef, and slope to deep-water turbidite units above the basement.">
+      <figcaption>South to north panorama of the Tabernas Basin: Unit I alluvial fan, Unit II delta and patch reef, Unit III slope and deep-water turbidites, above the Alborán Domain basement. From the FAU field guide (Caracciolo et al., 2025).</figcaption>
+    </figure>
+    <dl class="facts">
+      <div><dt>Places</dt><dd>14 students</dd></div>
+      <div><dt>Register by</dt><dd>15 December 2026</dd></div>
+      <div><dt>Travel</dt><dd>Nuremberg to Málaga, direct</dd></div>
+      <div><dt>Cost</dt><dd>€400–450, to be confirmed</dd></div>
+    </dl>
+    <ul class="days">
+      <li><h3>Tabernas: coastal systems</h3><p>Stacked Gilbert-type deltas, carbonate–siliciclastic interaction and a seismic-scale incised valley with transgressive fill.</p></li>
+      <li><h3>Tabernas: deep water</h3><p>The Solitary Channel, confined and unconfined turbidite systems, mass-transport deposits and the Gordo megabed.</p></li>
+      <li><h3>Sorbas: the Messinian</h3><p>Shoreface deposits and shoreline trajectories, selenite gypsum of the salinity crisis, and precession-paced cyclicity.</p></li>
+      <li><h3>Guadix and Cabo de Gata</h3><p>An endorheic basin responding to uplift and drainage reorganisation, then the volcanic province and its marine cover.</p></li>
+    </ul>
+    <p style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center"><a class="btn" href="https://caraxxhub.github.io/almeria-fieldtrip-2027/" target="_blank" rel="noopener">Open the registration page</a><span class="small">The course is part of the FAU MSc programme. I also run tailored field courses for industry, in the Betics, the Alpine Molasse Basin and the Calabrian Arc.</span></p>
+  </div>
+</section>
+
+<section class="band" id="school" aria-labelledby="h-school">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Training for researchers and industry</p>
+      <h2 id="h-school">School of Sandstone Reservoirs</h2>
+      <p class="lede">A five-day school that follows sandstone from sediment generation through deposition and diagenesis to reservoir quality, with applications to hydrocarbons, geothermal energy and CO₂ and hydrogen storage. Founded in 2017 as the School on Controls on Sandstone Diagenesis; renamed in 2025.</p>
+    </div>
+    <dl class="metrics" style="margin-top:0">
+      <div><dd>6</dd><dt>editions, 2018 to 2026</dt></div>
+      <div><dd>180+</dd><dt>PhD students, postdocs and industry professionals trained</dt></div>
+      <div><dd>3</dd><dt>host universities: FAU, Iowa, Granada</dt></div>
+    </dl>
+    <ol class="editions">
+      <li><b>2018</b><span>FAU Erlangen</span></li><li><b>2019</b><span>FAU Erlangen</span></li><li><b>2022</b><span>FAU Erlangen</span></li><li><b>2023</b><span>University of Iowa</span></li><li><b>2024</b><span>University of Granada</span></li><li><b>2026</b><span>FAU Erlangen</span></li>
+    </ol>
+    <div class="cols" style="margin-top:0">
+      <div>
+        <h3>What the week covers</h3>
+        <ul class="plain">
+          <li>External forcing, weathering and sediment generation models</li>
+          <li>Compaction, clay and carbonate cements, quartz cementation, grain coats</li>
+          <li>Burial, stress and thermal history modelling</li>
+          <li>Forward modelling of diagenesis and reservoir quality <span>hands-on, with Touchstone</span></li>
+          <li>Core and well workshops <span>braided and meandering river systems</span></li>
+          <li>Geothermal reservoirs, CO₂ storage and mineral reactions</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Course leaders</h3>
+        <ul class="plain faculty">
+          <li>Luca Caracciolo <span>FAU Erlangen-Nürnberg</span></li>
+          <li>Linda M. Bonnell <span>Geocosm LLC</span></li>
+          <li>Robert H. Lander <span>Geocosm LLC</span></li>
+          <li>William A. Heins <span>Getech Group</span></li>
+          <li>Steve Crews <span>Chargerisk LLC, resident lecturer</span></li>
+        </ul>
+        <p style="margin-top:1.5rem"><a class="btn ghost" href="https://sandstonereservoirs.rocks/" target="_blank" rel="noopener">Visit sandstonereservoirs.rocks</a></p>
+      </div>
+    </div>
+    <div class="flyers">
+      <img src="assets/ssr-1.jpg" alt="Flyer of the 1st school, 2018" loading="lazy"><img src="assets/ssr-2.jpg" alt="Flyer of the 2nd school, 2019" loading="lazy"><img src="assets/ssr-3.jpg" alt="Flyer of the 3rd school, 2022" loading="lazy"><img src="assets/ssr-4.jpg" alt="Flyer of the 4th school, 2023" loading="lazy"><img src="assets/ssr-5.jpg" alt="Flyer of the 5th school, 2024" loading="lazy">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Other schools and short courses</h3>
+        <ul class="plain">
+          <li>Heavy Mineral School <span>Milano-Bicocca 2013 and 2017, University of Iowa 2022 and 2025</span></li>
+          <li>Sediment Provenance School <span>Universidad EAFIT, Medellín: 2018, 2019, 2025</span></li>
+          <li>Open questions and future perspectives in Quantitative Provenance Analysis <span>IAS Dubrovnik 2023</span></li>
+          <li>Courses for geological surveys and companies <span>INGEMMET, ANH, ACGGP, Noble Energy, Pertamina, Petronas</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Working Group on Sediment Generation</h3>
+        <p>I co-founded the group in 2010 and coordinate it. It is an international network of sedimentary geologists that has met in Rende, Göttingen, Leuven, Dublin, Milan and London, and produced special volumes in <em>Sedimentary Geology</em> (2016) and <em>Earth-Science Reviews</em> (2020).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tools" aria-labelledby="h-tools">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Tools</p>
+      <h2 id="h-tools">Software I build for teaching and research</h2>
+      <p class="lede">Browser tools that run without installation. Some are live inside the course platforms; others are still on the bench.</p>
+    </div>
+    <ul class="tools">
+      <li><span class="tag live">Live, in the course platform</span><h3>Wheeler diagram studio</h3><p>Draw surfaces and systems tracts on a cross-section and project stratal terminations into time. Used for practice and for the timed exam in Sequence Stratigraphy.</p></li>
+      <li><span class="tag live">Live, in the course platforms</span><h3>Course podcasts</h3><p>Two-voice episodes that walk through a lecture or a paper in plain language, with full transcripts. Seven episodes so far.</p></li>
+      <li><span class="tag live">Live, in the course platform</span><h3>Interactive exams and infographics</h3><p>Exam simulations built on real case studies, and infographics such as the Niger and Benue sediment budget used in the transport assignment.</p></li>
+      <li><span class="tag">On the bench</span><h3>Petrographic point counter</h3><p>A web application for point counting thin sections and exporting the counts.</p></li>
+      <li><span class="tag">On the bench</span><h3>Grain segmentation</h3><p>Browser-based segmentation of grains in sample images, with coordinates exported for LA-ICP-MS and Raman sessions.</p></li>
+      <li><span class="tag">On the bench</span><h3>Radial plots for fission-track data</h3><p>A plotting tool for apatite fission-track single-grain ages.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="publications" aria-labelledby="h-pubs">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Publications</p>
+      <h2 id="h-pubs">@@NPUBS@@ articles, 2009 to 2025</h2>
+      <p class="lede">Peer-reviewed articles in international journals and book series, followed by four editorials, comments and replies. The list follows my CV of November 2026, checked against Crossref and OpenAlex.</p>
+    </div>
+    <div class="pubctl">
+      <input type="search" id="pubq" placeholder="Search title, author or journal" aria-label="Search publications">
+      <label for="pubfirst"><input type="checkbox" id="pubfirst"> First or single author only</label>
+      <span class="small" id="pubcount" aria-live="polite">@@NTOTAL@@ shown</span>
+    </div>
+    <div id="publist">
+@@PUBS@@
+    </div>
+    <p class="small" id="pubnone" hidden>No article matches. Clear the search to see the full list.</p>
+  </div>
+</section>
+
+<section class="band alt" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">About</p>
+      <h2 id="h-about">Academia and industry, four countries</h2>
+    </div>
+    <div class="about">
+      <div>
+        <p>I work on how sediment is generated in source areas, routed through sedimentary systems and turned into reservoir rock. My research combines quantitative provenance analysis, sediment generation modelling, sediment routing systems across timescales, and sandstone diagenesis and reservoir quality.</p>
+        <p>After a PhD at the University of Calabria I led two EU-funded postdoctoral projects in Italy, Spain and Germany, then spent two years in industry at Chemostrat, managing the provenance and reservoir-quality unit through 26 projects on five continents. I joined FAU in 2016 and completed my Habilitation in 2023.</p>
+        <p>I am Associate Editor of <em>Marine and Petroleum Geology</em>, a member of the Scientific Advisory Board of Halliburton, and coordinator of the Working Group on Sediment Generation. Our paper on geothermal energy for megacities received the award of the Colombian Academy of Sciences and was among ten contributions highlighted by <em>Communications Earth &amp; Environment</em> for Earth Day 2022.</p>
+        <p class="small" style="margin-top:1.25rem">Languages: Italian, English, Spanish, German.</p>
+      </div>
+      <ol class="path">
+        <li><time>2005–2009</time><div>PhD in Earth Sciences, University of Calabria. Sandstone provenance of the Rhodope Massif, Bulgaria and Greece.</div></li>
+        <li><time>2009–2014</time><div>Postdoctoral researcher and PI of two EU/MIUR projects: Calabria, Complutense Madrid and Göttingen.</div></li>
+        <li><time>2014–2016</time><div>Unit Manager and Senior Geologist, Chemostrat Ltd., United Kingdom.</div></li>
+        <li><time>2016–</time><div>Akademischer Rat, GeoZentrum Nordbayern, FAU Erlangen-Nürnberg.</div></li>
+        <li><time>2023</time><div>Habilitation and Privatdozent: sediment routing systems, quantitative provenance analysis and sediment generation models.</div></li>
+      </ol>
+    </div>
+    <dl class="metrics">
+      <div><dd>@@NPUBS@@</dd><dt>journal articles, @@NFIRST@@ as first or single author</dt></div>
+      <div><dd>21</dd><dt>h-index, Scopus, October 2026</dt></div>
+      <div><dd>€1.6M</dd><dt>raised as PI, co-PI or organiser since 2009</dt></div>
+    </dl>
+    <div class="cols">
+      <div>
+        <h3>Current and recent funding</h3>
+        <ul class="plain">
+          <li>Numerical diagenetic and reservoir quality modelling of the Mesozoic of northern Bavaria <span>Bavarian Environment Agency, 2025–2028, €500,000</span></li>
+          <li>Environmental signal propagation in sediment routing systems across the Permian–Triassic boundary <span>DFG, 2022–2026, €400,000</span></li>
+          <li>Forcing controls on sediment generation and erosion rates, Sierra Nevada de Santa Marta <span>DFG, 2021</span></li>
+          <li>MEGATHERM, geothermal energy for megacities, phase 1 Bogotá <span>DAAD, 2019–2021</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Recent keynotes</h3>
+        <ul class="plain">
+          <li>EGU General Assembly, Vienna <span>2023</span></li>
+          <li>5th Working Group on Sediment Generation, Milan <span>2022</span></li>
+          <li>ResTech 2.0 <span>2020</span></li>
+          <li>IAS Meeting of Sedimentology, Rome <span>2019</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Contact</p><h2 id="h-contact">Write to me</h2></div>
+    <div class="contact">
+      <div><h3>E-mail</h3><p class="email" id="email">luca.caracciolo@fau.de</p><button type="button" class="copy" id="copyBtn">Copy address</button></div>
+      <div><h3>Office</h3><p>GeoZentrum Nordbayern<br>Friedrich-Alexander-Universität Erlangen-Nürnberg<br>Schlossgarten 5, 91054 Erlangen, Germany</p></div>
+      <div><h3>Elsewhere</h3><p><a href="https://orcid.org/0000-0001-5275-9834" target="_blank" rel="noopener">ORCID 0000-0001-5275-9834</a><br><a href="https://www.gzn.nat.fau.eu/applied-sedimentology/people/dr-l-caracciolo" target="_blank" rel="noopener">Page at GeoZentrum Nordbayern</a><br><a href="https://www.wgsg.info/" target="_blank" rel="noopener">Working Group on Sediment Generation</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">GeoCaraxx is the personal site of Luca Caracciolo and not an official page of FAU. The hero image is a generative illustration of a sandstone thin section, not a photograph.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function token(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+/* ---- menu + rail ---- */
+var menuBtn = $("#menuBtn"), nav = $("#nav");
+menuBtn.addEventListener("click", function(){ var o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", function(e){ if (e.target.tagName === "A"){ nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+if ("IntersectionObserver" in window){
+  var links = $$(".rail a").concat($$(".nav a"));
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){
+    links.forEach(function(a){ var on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("on", on); if (a.parentNode === nav){ if (on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); } });
+  } }); }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("main > section").forEach(function(s){ io.observe(s); });
+}
+
+/* ---- research stations ---- */
+function setStation(n){
+  $$(".st-btn").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.st === String(n)); });
+  $$(".s-mark").forEach(function(g){ g.classList.toggle("on", g.dataset.st === String(n)); });
+  $$(".st-panel").forEach(function(p){ p.hidden = p.id !== "st-" + n; });
+}
+$$(".st-btn, .s-mark").forEach(function(el){ el.addEventListener("click", function(){ setStation(el.dataset.st); }); });
+
+/* ---- publications filter ---- */
+var q = $("#pubq"), first = $("#pubfirst");
+function filterPubs(){
+  var t = q.value.trim().toLowerCase(), f = first.checked, n = 0;
+  $$(".pubyear").forEach(function(y){ var any = false;
+    $$("li", y).forEach(function(li){ var ok = (!t || li.textContent.toLowerCase().indexOf(t) > -1) && (!f || li.dataset.first === "1"); li.hidden = !ok; if (ok){ any = true; n++; } });
+    y.hidden = !any; });
+  $("#pubcount").textContent = n + " shown"; $("#pubnone").hidden = n > 0;
+}
+q.addEventListener("input", filterPubs); first.addEventListener("change", filterPubs);
+
+/* ---- copy e-mail ---- */
+$("#copyBtn").addEventListener("click", function(){
+  var b = this, addr = $("#email").textContent;
+  function sel(){ var r = document.createRange(); r.selectNodeContents($("#email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Address selected"; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function(){ b.textContent = "Copied"; }, sel); else sel();
+});
+
+if (!window.d3) { $("#pincard").innerHTML = "<p>The interactive globe could not load. Use the list of places below.</p>"; return; }
+
+/* ---- thin section ---- */
+(function(){
+  var c = $("#ts"), hero = $("#top"), ctx = c.getContext("2d"), slider = $("#stage"), out = $("#stageOut");
+  var W = 0, H = 0, grains = [], mode = "xpl", ang = +slider.value, shown = -1, visible = true, auto = !reduce, raf = 0;
+  function rng(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var BRIGHT = [[236,96,168],[84,160,236],[98,206,160],[246,196,84],[150,110,220]];
+  function build(){
+    var r = hero.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(320, Math.round(r.width)); H = Math.max(360, Math.round(r.height));
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var rand = rng(20261127), n = Math.min(1100, Math.round(W * H / 1900)), pts = [], i;
+    for (i = 0; i < n; i++) pts.push([rand() * W, rand() * H]);
+    var vor;
+    for (var k = 0; k < 2; k++){ vor = d3.Delaunay.from(pts).voronoi([-20, -20, W + 20, H + 20]); pts = pts.map(function(p, j){ var poly = vor.cellPolygon(j); return poly ? d3.polygonCentroid(poly) : p; }); }
+    vor = d3.Delaunay.from(pts).voronoi([-20, -20, W + 20, H + 20]);
+    grains = [];
+    for (i = 0; i < pts.length; i++){
+      var poly = vor.cellPolygon(i); if (!poly) continue;
+      var u = rand(), cx = pts[i][0], cy = pts[i][1], shrink = 0.84 + rand() * 0.1;
+      if (u < 0.07) continue;                                  // pore space
+      var kind = u < 0.66 ? "qz" : u < 0.77 ? "fsp" : u < 0.93 ? "lith" : "bright";
+      var base = kind === "qz" ? (rand() < 0.3 ? [244,226,150] : [236,234,222]) : kind === "fsp" ? [208,214,222] : kind === "lith" ? [158,134,104] : BRIGHT[Math.floor(rand() * BRIGHT.length)];
+      var pp = poly.slice(0, -1).map(function(p){ return [cx + (p[0] - cx) * shrink, cy + (p[1] - cy) * shrink]; });
+      grains.push({ p: pp, kind: kind, base: base, ext: rand() * Math.PI, tw: rand() * Math.PI, sw: 4 + rand() * 4, shade: 0.9 + rand() * 0.1, bb: d3.polygonHull(pp) ? 1 : 0 });
+    }
+    shown = -1; draw();
+  }
+  function path(g){ var p = g.p, n = p.length, m = function(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }, s = m(p[n - 1], p[0]);
+    ctx.beginPath(); ctx.moveTo(s[0], s[1]);
+    for (var i = 0; i < n; i++){ var e = m(p[i], p[(i + 1) % n]); ctx.quadraticCurveTo(p[i][0], p[i][1], e[0], e[1]); }
+    ctx.closePath(); }
+  function col(b, k){ return "rgb(" + Math.round(b[0] * k) + "," + Math.round(b[1] * k) + "," + Math.round(b[2] * k) + ")"; }
+  function draw(){
+    var a = ang * Math.PI / 180, xpl = mode === "xpl";
+    ctx.fillStyle = xpl ? "#05080b" : "#8fb9e6"; ctx.fillRect(0, 0, W, H);   // isotropic epoxy: black under crossed polars, blue dye in plane light
+    for (var i = 0; i < grains.length; i++){
+      var g = grains[i], s = Math.sin(2 * (a - g.ext)); s *= s;
+      path(g);
+      if (xpl){
+        var k = g.kind === "lith" ? 0.3 + 0.3 * s : 0.05 + 0.95 * s;
+        ctx.fillStyle = col(g.base, k * g.shade); ctx.fill();
+        if (g.kind === "fsp"){ ctx.save(); ctx.clip(); var s2 = Math.sin(2 * (a - g.ext - 0.6)); s2 *= s2; ctx.strokeStyle = col(g.base, 0.05 + 0.95 * s2); ctx.lineWidth = g.sw / 2;
+          var cx = g.p[0][0], cy = g.p[0][1], dx = Math.cos(g.tw), dy = Math.sin(g.tw);
+          for (var t = -12; t <= 12; t++){ var ox = cx - dy * t * g.sw, oy = cy + dx * t * g.sw; ctx.beginPath(); ctx.moveTo(ox - dx * 90, oy - dy * 90); ctx.lineTo(ox + dx * 90, oy + dy * 90); ctx.stroke(); }
+          ctx.restore(); path(g); }
+        ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 1.2; ctx.stroke();
+      } else {
+        var pk = g.kind === "bright" ? 0.72 + 0.28 * Math.cos(a - g.ext) * Math.cos(a - g.ext) : 1;
+        ctx.fillStyle = g.kind === "lith" ? col([196,176,148], g.shade) : g.kind === "bright" ? col([206,170,104], pk) : col([247,245,238], g.shade); ctx.fill();
+        ctx.strokeStyle = "rgba(70,60,48,.45)"; ctx.lineWidth = 1; ctx.stroke();
+      }
+    }
+    shown = ang + mode;
+  }
+  function tick(){ raf = 0; if (auto && visible){ ang = (ang + 0.06) % 180; slider.value = Math.round(ang); out.textContent = Math.round(ang) + "°"; }
+    if (shown !== ang + mode) draw();
+    if (auto && visible) raf = requestAnimationFrame(tick); }
+  function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
+  slider.addEventListener("input", function(){ auto = false; ang = +slider.value; out.textContent = ang + "°"; kick(); });
+  function setMode(m){ mode = m; $("#xpl").setAttribute("aria-pressed", m === "xpl"); $("#ppl").setAttribute("aria-pressed", m === "ppl"); kick(); }
+  $("#xpl").addEventListener("click", function(){ setMode("xpl"); }); $("#ppl").addEventListener("click", function(){ setMode("ppl"); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) kick(); }).observe(hero);
+  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(build, 150); });
+  build(); kick();
+})();
+
+/* ---- globe ---- */
+(function(){
+  var PINS = @@PINS@@;
+  var LAND = @@LAND@@;
+  var c = $("#globe"), box = c.parentNode, ctx = c.getContext("2d"), card = $("#pincard");
+  var size = 0, proj = d3.geoOrthographic().clipAngle(90).precision(0.5), geo = d3.geoPath(proj, ctx), grat = d3.geoGraticule10();
+  var rot = [-15, 12], layer = "all", sel = "namib", spin = !reduce, visible = true, raf = 0, fly = null, col = {};
+  function colors(){ ["--ocean","--land","--grat","--pin","--blue","--accent","--ink","--surface","--line"].forEach(function(k){ col[k] = token(k); }); }
+  function pinCol(p){ return col[p.layers[0] === "research" ? "--pin" : p.layers[0] === "teaching" ? "--blue" : "--accent"]; }
+  function inLayer(p){ return layer === "all" || p.layers.indexOf(layer) > -1; }
+  function resize(){ var dpr = Math.min(window.devicePixelRatio || 1, 2); size = Math.round(box.getBoundingClientRect().width) || 320;
+    c.width = c.height = size * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); proj.translate([size / 2, size / 2]).scale(size / 2 - 6); draw(); }
+  function vis(p){ return d3.geoDistance([p.lon, p.lat], [-rot[0], -rot[1]]) < Math.PI / 2 - 0.05; }
+  function draw(){
+    proj.rotate(rot); ctx.clearRect(0, 0, size, size);
+    ctx.beginPath(); geo({type:"Sphere"}); ctx.fillStyle = col["--ocean"]; ctx.fill();
+    ctx.beginPath(); geo(grat); ctx.strokeStyle = col["--grat"]; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); geo(LAND); ctx.fillStyle = col["--land"]; ctx.fill();
+    ctx.beginPath(); geo({type:"Sphere"}); ctx.strokeStyle = col["--line"]; ctx.lineWidth = 1.5; ctx.stroke();
+    var chosen = null;
+    PINS.forEach(function(p){ if (!inLayer(p) || !vis(p)) return; var xy = proj([p.lon, p.lat]); p._xy = xy; if (p.id === sel){ chosen = p; return; }
+      var kind = p.layers[0];
+      ctx.beginPath();
+      if (kind === "research") ctx.arc(xy[0], xy[1], 5.5, 0, 7); else if (kind === "teaching") ctx.rect(xy[0] - 4.5, xy[1] - 4.5, 9, 9);
+      else { ctx.moveTo(xy[0], xy[1] - 6); ctx.lineTo(xy[0] + 5.5, xy[1] + 4.5); ctx.lineTo(xy[0] - 5.5, xy[1] + 4.5); ctx.closePath(); }
+      ctx.fillStyle = pinCol(p); ctx.fill(); ctx.strokeStyle = col["--surface"]; ctx.lineWidth = 1.5; ctx.stroke(); });
+    if (chosen){ var xy = chosen._xy; ctx.beginPath(); ctx.arc(xy[0], xy[1], 13, 0, 7); ctx.strokeStyle = col["--ink"]; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(xy[0], xy[1], 6.5, 0, 7); ctx.fillStyle = pinCol(chosen); ctx.fill(); ctx.strokeStyle = col["--ink"]; ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
+  function fmt(v, pos, neg){ return Math.abs(v).toFixed(1) + "° " + (v >= 0 ? pos : neg); }
+  function show(id, move){
+    var p = PINS.filter(function(x){ return x.id === id; })[0]; if (!p) return; sel = id; spin = false;
+    var h = '<p class="mono">' + fmt(p.lat, "N", "S") + ", " + fmt(p.lon, "E", "W") + ' (approximate)</p><h3></h3><p class="b"></p>';
+    if (p.layers[0] === "industry") h = '<p class="small" style="font-weight:600">Industry project region</p>' + h;
+    if (p.refs.length) h += "<h4>Papers</h4><ul>" + p.refs.map(function(r){ return "<li>" + r + "</li>"; }).join("") + "</ul>";
+    if (p.teach.length) h += "<h4>Teaching and training</h4><ul>" + p.teach.map(function(){ return "<li></li>"; }).join("") + "</ul>";
+    card.innerHTML = h; $("h3", card).textContent = p.name; $(".b", card).textContent = p.blurb;
+    if (p.teach.length){ var lis = $$("ul:last-of-type li", card); p.teach.forEach(function(t, i){ lis[i].textContent = t; }); }
+    $$(".site").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.pin === id); });
+    if (move){ var to = [-p.lon, -p.lat * 0.75]; if (reduce){ rot = to; draw(); } else { fly = { i: d3.interpolate(rot, [rot[0] + ((to[0] - rot[0] + 540) % 360 - 180), to[1]]), t0: performance.now() }; kick(); } } else draw();
+  }
+  function tick(now){ raf = 0;
+    if (fly){ var t = Math.min(1, (now - fly.t0) / 750), e = d3.easeCubicInOut(t); rot = fly.i(e); if (t >= 1) fly = null; draw(); }
+    else if (spin && visible){ rot = [rot[0] + 0.07, rot[1]]; draw(); }
+    if (fly || (spin && visible)) raf = requestAnimationFrame(tick); }
+  function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
+  // drag
+  var drag = null;
+  c.addEventListener("pointerdown", function(e){ drag = { x: e.clientX, y: e.clientY, r: rot.slice(), moved: 0 }; c.setPointerCapture(e.pointerId); c.classList.add("drag"); spin = false; fly = null; });
+  c.addEventListener("pointermove", function(e){ if (!drag){ var h = hit(e); c.style.cursor = h ? "pointer" : ""; return; }
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy)); var k = 150 / size;
+    rot = [drag.r[0] + dx * k * 0.6, Math.max(-70, Math.min(70, drag.r[1] - dy * k * 0.6))]; draw(); });
+  function hit(e){ var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = null, bd = 18;
+    PINS.forEach(function(p){ if (!inLayer(p) || !vis(p) || !p._xy) return; var d = Math.hypot(p._xy[0] - x, p._xy[1] - y); if (d < bd){ bd = d; best = p; } }); return best; }
+  c.addEventListener("pointerup", function(e){ c.classList.remove("drag"); if (drag && drag.moved < 6){ var h = hit(e); if (h) show(h.id, false); } drag = null; });
+  c.addEventListener("pointercancel", function(){ drag = null; c.classList.remove("drag"); });
+  $$(".site").forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.pin, true); }); });
+  $$(".chip").forEach(function(b){ b.addEventListener("click", function(){ layer = b.dataset.layer; $$(".chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+    $$(".sitelists > div").forEach(function(d){ d.hidden = layer !== "all" && d.dataset.group !== layer; }); draw(); }); });
+  colors();
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ colors(); draw(); });
+  new MutationObserver(function(){ colors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(box); else window.addEventListener("resize", resize);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) kick(); }).observe(box);
+  resize(); show("namib", false); spin = !reduce; kick();
+})();
+})();
+</script>
