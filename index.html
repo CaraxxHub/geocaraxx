@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>GeoCaraxx</title>
+<title>Luca Caracciolo | Sedimentary petrology | GeoCaraxx</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="GeoCaraxx: research, teaching, field courses and tools of PD Dr. Luca Caracciolo, sedimentary petrologist at GeoZentrum Nordbayern, FAU Erlangen-Nürnberg.">
+<meta name="description" content="GeoCaraxx is the site of PD Dr. Luca Caracciolo, sedimentary petrologist at FAU Erlangen-Nürnberg: research atlas, learning platforms, field courses, tools and publications.">
+<link rel="canonical" href="https://geocaraxx.rocks/">
+<meta property="og:title" content="Luca Caracciolo | Sedimentary petrology | GeoCaraxx">
+<meta property="og:description" content="GeoCaraxx is the site of PD Dr. Luca Caracciolo, sedimentary petrologist at FAU Erlangen-Nürnberg: research atlas, learning platforms, field courses, tools and publications.">
+<meta property="og:url" content="https://geocaraxx.rocks/">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Luca Caracciolo","honorificPrefix":"PD Dr.","jobTitle":"Privatdozent, sedimentary petrologist","affiliation":{"@type":"CollegeOrUniversity","name":"Friedrich-Alexander-Universität Erlangen-Nürnberg","department":"GeoZentrum Nordbayern"},"email":"luca.caracciolo@fau.de","sameAs":["https://orcid.org/0000-0001-5275-9834","https://sandstonereservoirs.rocks/"],"knowsAbout":["Sedimentary petrology","Quantitative provenance analysis","Sediment generation","Sediment routing systems","Sandstone diagenesis","Reservoir quality"]}
@@ -170,6 +175,13 @@ ul,ol{margin:0; padding:0; list-style:none}
 .statement summary{cursor:pointer; font-weight:650; margin-top:1.5rem; padding:.7rem 1rem; border:1.5px solid var(--ink); border-radius:var(--r); display:inline-block; list-style:none}
 .statement summary::-webkit-details-marker{display:none}
 .statement details[open] summary{background:var(--ink); color:var(--bg)}
+.band h1{font-size:clamp(2rem,4.6vw,3.25rem); font-weight:700}
+.explore{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 clamp(1.25rem,3vw,2.5rem)}
+@media (max-width:900px){ .explore{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .explore{grid-template-columns:minmax(0,1fr)} }
+.explore a{display:grid; gap:.5rem; align-content:start; padding:1.25rem 0 1.75rem; border-top:2px solid var(--ink); color:var(--ink); text-decoration:none}
+.explore a:hover{border-top-color:var(--accent)} .explore a:hover h3{color:var(--accent)}
+.explore h3{font-size:1.5rem} .explore p{font-size:.97rem; color:var(--ink-2)}
 .quote{font:600 clamp(1.35rem,2.6vw,1.9rem)/1.3 var(--display); max-width:30ch; margin:0 0 2.5rem; border-left:4px solid var(--accent); padding-left:1.25rem}
 
 /* teaching */
@@ -260,27 +272,29 @@ ul,ol{margin:0; padding:0; list-style:none}
 footer{border-top:1px solid var(--line); padding-block:2rem; font-size:.88rem; color:var(--ink-2)}
 </style>
 
+</head>
+<body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top">Geo<span>Caraxx</span></a>
+    <a class="brand" href="./">Geo<span>Caraxx</span></a>
     <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Sections">
-      <a href="#atlas">Atlas</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#field">Field</a><a href="#school">School</a><a href="#tools">Tools</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="./#atlas">Atlas</a><a href="research.html#research">Research</a><a href="teaching.html#teaching">Teaching</a><a href="teaching.html#field">Field</a><a href="teaching.html#school">School</a><a href="teaching.html#tools">Tools</a><a href="publications.html#publications">Publications</a><a href="about.html#about">About</a><a href="about.html#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <nav class="rail" aria-label="Stratigraphic column of this page">
-  <a href="#top" class="l-xbed" style="--h:38px"><span>Thin section</span></a>
-  <a href="#atlas" class="l-sand" style="--h:44px"><span>Atlas</span></a>
-  <a href="#research" class="l-cong" style="--h:40px"><span>Research</span></a>
-  <a href="#teaching" class="l-lime" style="--h:54px"><span>Teaching</span></a>
-  <a href="#field" class="l-sand" style="--h:34px"><span>Field course</span></a>
-  <a href="#school" class="l-xbed" style="--h:34px"><span>School</span></a>
-  <a href="#tools" class="l-evap" style="--h:28px"><span>Tools</span></a>
-  <a href="#publications" class="l-mud" style="--h:48px"><span>Publications</span></a>
-  <a href="#about" class="l-lime" style="--h:32px"><span>About</span></a>
-  <a href="#contact" class="l-base" style="--h:30px"><span>Contact</span></a>
+  <a href="./#top" class="l-xbed" style="--h:38px"><span>Thin section</span></a>
+  <a href="./#atlas" class="l-sand" style="--h:44px"><span>Atlas</span></a>
+  <a href="research.html#research" class="l-cong" style="--h:40px"><span>Research</span></a>
+  <a href="teaching.html#teaching" class="l-lime" style="--h:54px"><span>Teaching</span></a>
+  <a href="teaching.html#field" class="l-sand" style="--h:34px"><span>Field course</span></a>
+  <a href="teaching.html#school" class="l-xbed" style="--h:34px"><span>School</span></a>
+  <a href="teaching.html#tools" class="l-evap" style="--h:28px"><span>Tools</span></a>
+  <a href="publications.html#publications" class="l-mud" style="--h:48px"><span>Publications</span></a>
+  <a href="about.html#about" class="l-lime" style="--h:32px"><span>About</span></a>
+  <a href="about.html#contact" class="l-base" style="--h:30px"><span>Contact</span></a>
 </nav>
 
 <main>
@@ -289,7 +303,7 @@ footer{border-top:1px solid var(--line); padding-block:2rem; font-size:.88rem; c
   <div class="wrap">
     <h1 id="h1">The Earth keeps its records in sand.</h1>
     <p class="who">I am <strong>Luca Caracciolo</strong>, a sedimentary petrologist at GeoZentrum Nordbayern, FAU Erlangen-Nürnberg. I read the composition and texture of sediments to reconstruct mountain belts, rivers and climates, and to predict the rocks that store heat, water and CO₂.</p>
-    <div class="cta"><a class="btn" href="#atlas">Explore the research atlas</a><a class="btn ghost" href="#teaching">Go to the learning platforms</a></div>
+    <div class="cta"><a class="btn" href="./#atlas">Explore the research atlas</a><a class="btn ghost" href="teaching.html#teaching">Go to the learning platforms</a></div>
   </div>
   <div class="stagectl" role="group" aria-label="Microscope controls for the background illustration">
     <label for="stage">Rotate the stage <input type="range" id="stage" min="0" max="180" value="32" step="1"></label><output id="stageOut" for="stage">32°</output>
@@ -327,392 +341,19 @@ footer{border-top:1px solid var(--line); padding-block:2rem; font-size:.88rem; c
   </div>
 </section>
 
-<section class="band alt" id="research" aria-labelledby="h-research">
+<section class="band alt" id="explore" aria-labelledby="h-explore">
   <div class="wrap">
-    <div class="head">
-      <p class="kicker">Research</p>
-      <h2 id="h-research">From mountain belt to reservoir</h2>
-      <p class="lede">Sedimentary petrology decodes the composition and texture of sediments into quantitative constraints on the processes that shaped the Earth's surface and its deeper crust. It reads upward into the history of the source and downward into burial, and it can be run forward to predict.</p>
-    </div>
-    <p class="quote">Every sand grain carries a signature of its source, of the crustal level it was exhumed from, and of its journey to burial.</p>
-    <div class="profile">
-      <svg viewBox="0 0 1000 330" role="img" aria-label="Cross-section from a mountain belt through a river and coast to a sedimentary basin, with six numbered stations that match the buttons below.">
-        <path class="s-crust" d="M0 330V150l60-30 50-62 40 36 40-56 50 70 60 42 300 35 400 65v80z"/>
-        <path class="s-core" d="M118 330c-6-70 14-150 62-190 30 20 58 100 62 190z"/>
-        <path class="s-sed2" d="M300 150l300 35 400 65v80H690L360 205z"/>
-        <path class="s-sed1" d="M300 150l300 35 400 65v38L620 232 330 168z"/>
-        <path class="s-sea" d="M600 185h400v65z"/>
-        <path class="s-line" d="M0 150l60-30 50-62 40 36 40-56 50 70 60 42 300 35 400 65"/>
-        <path class="s-river" d="M232 104c40 28 60 34 110 44s150 16 258 37"/>
-        <path class="s-arrow" d="M180 300V205m-9 12l9-12 9 12"/>
-        <path class="s-line" d="M880 172v136m-14-136h28"/>
-        <text class="s-lab" x="20" y="24">Source</text><text class="s-lab" x="400" y="24">Transfer</text><text class="s-lab" x="700" y="24">Sink and burial</text>
-        <g class="s-mark on" data-st="1"><circle cx="180" cy="180" r="17"/><text x="180" y="181">1</text></g>
-        <g class="s-mark" data-st="2"><circle cx="246" cy="76" r="17"/><text x="246" y="77">2</text></g>
-        <g class="s-mark" data-st="3"><circle cx="440" cy="136" r="17"/><text x="440" y="137">3</text></g>
-        <g class="s-mark" data-st="4"><circle cx="640" cy="166" r="17"/><text x="640" y="167">4</text></g>
-        <g class="s-mark" data-st="5"><circle cx="760" cy="262" r="17"/><text x="760" y="263">5</text></g>
-        <g class="s-mark" data-st="6"><circle cx="930" cy="296" r="17"/><text x="930" y="297">6</text></g>
-      </svg>
-    </div>
-    <div class="st-row" role="group" aria-label="Stations along the sediment routing system"><button type="button" class="st-btn" data-st="1" aria-pressed="true"><span class="st-n">1</span>Lithosphere</button><button type="button" class="st-btn" data-st="2" aria-pressed="false"><span class="st-n">2</span>Sediment generation</button><button type="button" class="st-btn" data-st="3" aria-pressed="false"><span class="st-n">3</span>Routing and signals</button><button type="button" class="st-btn" data-st="4" aria-pressed="false"><span class="st-n">4</span>Deposition</button><button type="button" class="st-btn" data-st="5" aria-pressed="false"><span class="st-n">5</span>Diagenesis</button><button type="button" class="st-btn" data-st="6" aria-pressed="false"><span class="st-n">6</span>Reservoirs and energy</button></div>
-    <article class="st-panel" id="st-1"><h3>The source is not static</h3><p>As a mountain belt is uplifted and eroded, deeper structural levels reach the surface: cover sequences first, then upper-crustal granitoids, then mid-crustal metamorphic rocks. Sediment composition records this unroofing. Detrital geochronology, thermochronology and heavy minerals preserve the thermal and metamorphic history of source rocks that have since been eroded away.</p><dl><div><dt>Methods</dt><dd>U-Pb geochronology, fission-track and (U-Th)/He thermochronology, single-grain geochemistry</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1016/j.earscirev.2025.105255" target="_blank" rel="noopener">Villamizar-Escalante et al. 2025, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1007/s00531-014-1111-9" target="_blank" rel="noopener">Caracciolo et al. 2015, <em>International Journal of Earth Sciences</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2020.103093" target="_blank" rel="noopener">Chew et al. 2020, <em>Earth-Science Reviews</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-2" hidden><h3>How much sediment, and of what composition</h3><p>Sediment generation asks how much sediment a known parent rock produces and what it is made of under given tectonic, climatic and lithological conditions. In the upper Magdalena, end-member mixing models show lithological erodibility raising sediment generation from sedimentary rocks by up to 40%, while low structural connectivity cuts the flux from metamorphic terrains by up to 60%.</p><dl><div><dt>Methods</dt><dd>Gazzi-Dickinson point counting, heavy minerals by Raman, end-member mixing, compositional data analysis</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1029/2023JF007369" target="_blank" rel="noopener">Liedel et al. 2024, <em>JGR Earth Surface</em></a></li><li><a href="https://doi.org/10.1029/2023JF007379" target="_blank" rel="noopener">Liedel et al. 2024, <em>JGR Earth Surface</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2025.105136" target="_blank" rel="noopener">Caracciolo et al. 2025, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1016/j.sedgeo.2021.106076" target="_blank" rel="noopener">Hatzenbühler et al. 2022, <em>Sedimentary Geology</em></a></li><li><a href="https://doi.org/10.1016/j.sedgeo.2012.07.005" target="_blank" rel="noopener">Caracciolo et al. 2012, <em>Sedimentary Geology</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-3" hidden><h3>What survives the journey</h3><p>Environmental signals are buffered, shredded or lost as sediment moves through a routing system. Across the Permian–Triassic boundary in the SE Germanic Basin, sediment flux rose from about 2.3 to about 7.4 Mt/yr. In the Namib, compositional signatures survive more than 11 million years of fluvial, littoral and aeolian transport. The same tools separate human modification from natural variability in modern rivers.</p><dl><div><dt>Methods</dt><dd>Palaeodrainage reconstruction, sediment flux modelling (BQART), multidimensional scaling of varietal data</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1016/j.gloplacha.2021.103631" target="_blank" rel="noopener">Caracciolo et al. 2021, <em>Global and Planetary Change</em></a></li><li><a href="https://doi.org/10.1016/j.gloplacha.2021.103632" target="_blank" rel="noopener">Ravidà et al. 2021, <em>Global and Planetary Change</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2025.105247" target="_blank" rel="noopener">Caracciolo et al. 2025, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1029/2022JF006992" target="_blank" rel="noopener">Vermeesch et al. 2023, <em>JGR Earth Surface</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2020.103226" target="_blank" rel="noopener">Caracciolo 2020, <em>Earth-Science Reviews</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-4" hidden><h3>Facies set the starting conditions</h3><p>Hydraulic sorting during transport and deposition creates systematic differences in grain size and composition between facies. These differences decide where early cements form and how heterogeneous a reservoir becomes, which is why outcrop analogues in SE Spain are central to both my research and my field teaching.</p><dl><div><dt>Methods</dt><dd>Facies analysis, outcrop analogues, integration of core and wireline logs</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1002/dep2.282" target="_blank" rel="noopener">Yeste et al. 2024, <em>The Depositional Record</em></a></li><li><a href="https://doi.org/10.1111/sed.13262" target="_blank" rel="noopener">Isla et al. 2025, <em>Sedimentology</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2020.103297" target="_blank" rel="noopener">Henares et al. 2020, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1306/04041615103" target="_blank" rel="noopener">Henares et al. 2016, <em>AAPG Bulletin</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-5" hidden><h3>From loose sand to sandstone</h3><p>The composition and texture a sand inherits control how it changes during burial. Our experimental programme cements sand under controlled conditions: fine-grained layers took up about 28% calcite cement against about 6% in coarse layers under the same chemistry. Combined with microCT and digital rock models, the experiments turn observations into predictions.</p><dl><div><dt>Methods</dt><dd>Experimental diagenesis, cathodoluminescence, SEM-EDS, stable isotopes, microCT, forward modelling (Touchstone)</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1371/journal.pone.0312479" target="_blank" rel="noopener">Janßen et al. 2024, <em>PLOS ONE</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2023.106433" target="_blank" rel="noopener">Janßen et al. 2023, <em>Marine and Petroleum Geology</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2024.107044" target="_blank" rel="noopener">Salomon et al. 2024, <em>Marine and Petroleum Geology</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2013.12.004" target="_blank" rel="noopener">Henares et al. 2014, <em>Marine and Petroleum Geology</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-6" hidden><h3>Predicting the rocks that store heat, water and CO₂</h3><p>Provenance, facies and diagenesis together give a workflow for predicting reservoir quality where wells are few. Applications run from hydrocarbon reservoirs to geothermal systems and CO₂ and hydrogen storage. Current work includes numerical diagenetic and reservoir-quality modelling of the Mesozoic of northern Bavaria for the Bavarian Environment Agency (2025–2028).</p><dl><div><dt>Methods</dt><dd>Diagenetic forward modelling, reservoir quality prediction, basin and thermal history</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1038/s43247-022-00386-w" target="_blank" rel="noopener">Vargas et al. 2022, <em>Communications Earth &amp; Environment</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">Ramírez et al. 2025, <em>Marine and Petroleum Geology</em></a></li><li><a href="https://doi.org/10.1144/SP386.9" target="_blank" rel="noopener">Caracciolo et al. 2013, <em>Geological Society</em></a></li></ul></dd></div></dl></article>
-    <div class="statement"><h3 class="st-h">Research statement</h3><p>Sedimentary petrology occupies a unique position among the geosciences: it is the discipline that <strong>decodes the compositional and textural information</strong> preserved in sediments and sedimentary rocks, transforming this information into quantitative constraints on the processes that shaped Earth's surface—and its deeper lithosphere—through time. Every sand grain carries a signature of its source terrane, the crustal level from which it was exhumed, and the tectonic and climatic conditions governing its journey to deposition. Sedimentary petrology provides the analytical and conceptual tools to read these signatures—and, crucially, to <strong>predict them forward</strong> under specified boundary conditions.</p>
-
-
-<p>This capacity to reconstruct both <strong>surface dynamics</strong> and <strong>crustal evolution</strong> places sedimentary petrology at a unique interface. Accretionary and unroofing processes—the progressive exhumation of deeper structural levels during orogenesis—are recorded in systematic changes in sediment composition through time. Detrital geochronology, thermochronology, and heavy mineral assemblages preserve the thermal and metamorphic histories of source terranes that have long since been eroded away. The sedimentary record thus serves as an archive of lithospheric evolution, providing constraints on processes operating at depths and timescales inaccessible through direct observation.</p>
-
-<p>By quantifying orogen-basin relationships, exhumation pathways, sediment production rates, transport mechanisms, depositional facies, and diagenetic evolution, sedimentary petrology enables us to reconstruct tectonic and climatic signals in the geological record while simultaneously providing process-based frameworks for anticipating subsurface reservoir behaviour, landscape response to climate change, and environmental system trajectories.</p>
-
-<p>My research vision is to develop <strong>predictive models of sedimentary systems</strong> that advance basic geoscientific knowledge while addressing societal challenges in climate change research, energy transition, and environmental sustainability. The future of geosciences lies in the deep integration of fundamental and applied research—and sedimentary petrology, by its nature, sits at exactly this interface.</p><details><summary>Read the full statement</summary><div class="st-body"><h3>Sediment Routing Systems and Sediment Generation</h3>
-
-<p>My research integrates <strong>Sediment Routing Systems (SRS)</strong> and <strong>Sediment Generation (SG)</strong> through <strong>Quantitative Provenance Analysis (QPA)</strong>. This integration reflects a core insight of modern sedimentary petrology: that the composition of a sediment is not merely a fingerprint of its source, but a quantitative record of the interplay among tectonics, climate, and lithology throughout the entire source-to-sink pathway—and, critically, an archive of the <strong>crustal evolution</strong> of the source terrane itself.</p>
-
-<p>Sediment Routing Systems connect all steps of the sediment journey from erosion through transfer to final deposition. Sediment Generation focuses on quantifying sediment production (Qs) from known parent rocks and predicting the compositional-textural properties of erosional products under given boundary conditions. But the source is not static: as orogens are uplifted and eroded, progressively deeper structural levels are exposed, and the sedimentary record captures this <strong>unroofing history</strong>—from supracrustal cover sequences through upper-crustal granitoids to mid-crustal metamorphic complexes. The central challenge: <em>How can we use the composition and texture of sediments to quantify both surface processes and deeper crustal evolution—and how can this knowledge be inverted to reconstruct Earth history or projected forward to predict system behaviour?</em></p>
-
-<h4>From Composition to Process</h4>
-
-<p>Traditional provenance analysis uses sediment composition to reconstruct eroded terrains through inverse modelling—working backwards from observed compositions to infer source characteristics. My work advances this by developing approaches that use compositional data to <strong>quantify the relative impacts of controlling factors</strong> on sediment generation and flux. This shift from qualitative interpretation to quantitative modelling enables:</p>
-
-<ul>
-    <li><strong>Endmember mixing models</strong> that disentangle the impacts of lithological erodibility, sand generation potential, and structural sediment connectivity (the geomorphic coupling between hillslopes and channel outlets) on observed sediment compositions</li>
-    <li><strong>Forward sediment flux models</strong> that predict Qs by integrating plate modelling, structural kinematics, paleodrainage reconstructions, and global circulation models—with results validated against compositional signatures in modern analogues</li>
-    <li><strong>Multi-proxy analytical workflows</strong> that extract complementary information from different compositional and textural parameters: framework petrography records lithological proportions and weathering intensity; heavy minerals preserve signatures of specific source lithologies and metamorphic grades; single-grain geochemistry fingerprints individual plutons or metamorphic terranes; detrital geochronology constrains source ages and magmatic episodes; and low-temperature thermochronology tracks exhumation pathways and unroofing histories, revealing the progressive exposure of deeper crustal levels through time</li>
-</ul>
-
-<p>The power of sedimentary petrology lies in this capacity to <strong>integrate multiple information streams</strong>—each recording different aspects of the source-to-sink system—into coherent, quantitative reconstructions that constrain both what happened and why.</p>
-
-<h4>Applications Across Timescales</h4>
-
-<p>I apply these approaches to both <strong>modern sedimentary systems</strong> and <strong>deep-time stratigraphy</strong>. Modern systems allow us to calibrate compositional responses to known forcing; ancient systems test whether these relationships hold under different boundary conditions and reveal how signals propagate—or are buffered, shredded, and lost—through sediment cascades into the geological record:</p>
-
-<ul>
-    <li><strong>Quantifying anthropic impacts:</strong> In the Magdalena River (Colombia)—one of the world's top-10 rivers by sediment load—we developed endmember mixing models demonstrating that lithological erodibility enhances sediment generation from sedimentary rocks by up to 40%, while low structural connectivity reduces flux from metamorphic terrains by up to 60% (<a href="https://doi.org/10.1029/2023JF007369" target="_blank" rel="noopener">Liedel et al., 2024a</a>; <a href="https://doi.org/10.1029/2023JF007379" target="_blank" rel="noopener">2024b</a>). These quantitative constraints enable separation of natural variability from human-induced modifications</li>
-    <li><strong>Transient landscapes:</strong> Work on the Sierra Nevada de Santa Marta—Earth's highest coastal range—investigates how tectonics, tropical climate, and lithology control sand generation, demonstrating that plutonic rocks constitute the majority of sediment sources despite occupying a minority of the catchment area (<a href="https://doi.org/10.1016/j.sedgeo.2021.106076" target="_blank" rel="noopener">Hatzenbühler et al., 2022</a>; <a href="https://doi.org/10.1016/j.earscirev.2025.105136" target="_blank" rel="noopener">Caracciolo et al., 2025</a>)—a finding with implications for understanding differential erosion and sediment budgets globally</li>
-    <li><strong>Deep-time reconstruction:</strong> DFG-funded research on Permian-Triassic successions in the SE Germanic Basin (<a href="https://doi.org/10.1016/j.gloplacha.2021.103631" target="_blank" rel="noopener">Caracciolo et al., 2021</a>; <a href="https://doi.org/10.1111/sed.12913" target="_blank" rel="noopener">Ravidà et al., 2021a</a>; <a href="https://doi.org/10.1016/j.gloplacha.2021.103632" target="_blank" rel="noopener">2021b</a>; <a href="https://doi.org/10.1016/j.sedgeo.2023.106408" target="_blank" rel="noopener">2023</a>) demonstrates sediment flux increasing from ~2.3 Mt/yr (Middle Permian) to ~7.4 Mt/yr (Early Triassic)—a near-tripling driven by monsoonal intensification and extensional tectonics. Ongoing parallel research in China, USA, and Argentina tests whether these findings represent a global signature of environmental recovery across the Permian-Triassic boundary</li>
-    <li><strong>Fluvial-aeolian interactions:</strong> The Namib Sand Sea (<a href="https://doi.org/10.1016/j.earscirev.2025.105247" target="_blank" rel="noopener">Caracciolo et al., 2025</a>) traces 11+ Ma of sediment generation, long-distance littoral transport from the Orange River, and aeolian reworking—demonstrating how compositional signatures survive multiple transport and storage cycles</li>
-</ul>
-
-<h4>Towards Predictive Sediment Generation Models</h4>
-
-<p>A key frontier is developing <strong>Sediment Generation Models (SGM)</strong> that work forward rather than backward—predicting the amount and compositional-textural properties of sediments that will be produced under specified tectonic, climatic, and lithological boundary conditions. This represents a fundamental shift in the discipline: from sedimentary petrology as a tool for reading Earth history to sedimentary petrology as a <strong>predictive science</strong> capable of forecasting system behaviour.</p>
-
-<p>Achieving this requires integrating geomorphology, sediment connectivity, erodibility functions, and compositional evolution into unified numerical frameworks—a goal pursued through both modern-system calibration and deep-time validation.</p>
-
-<h3>Landscape Evolution and Climate Response</h3>
-
-<p>Quaternary sedimentary archives provide high-resolution records of how landscapes and sediment fluxes respond to climatic perturbations—intensified rainfall, increased aridity, glacial-interglacial cycles. Because these archives record system behaviour under boundary conditions similar to present and future Earth, they serve as <strong>natural analogues for anticipating landscape response</strong> to ongoing climate change.</p>
-
-<p>Sedimentary petrology is essential here because it provides the compositional constraints needed to distinguish between different forcing mechanisms. A change in sediment flux might reflect increased precipitation, tectonic uplift, or vegetation change—but each leaves distinct compositional fingerprints that petrological analysis can identify. By integrating empirical petrological datasets with numerical surface process models, we can reconstruct feedbacks between erosion, transport, and deposition while building predictive analogues for hazard assessment, landscape management, and climate resilience.</p>
-
-<h3>Anthropogenic Signatures in Sedimentary Systems</h3>
-
-<p>Human activities have fundamentally altered sediment production, routing, and deposition over centuries to millennia, but the sedimentary record of these impacts remains poorly quantified. Sedimentary petrology provides the tools to <strong>fingerprint anthropogenic modifications</strong> by detecting compositional anomalies—shifts in heavy mineral assemblages reflecting mining or land-use change, geochemical signatures of industrial contamination, or textural modifications from river regulation.</p>
-
-<p>Multi-proxy provenance approaches allow us to separate human-induced changes from natural climatic variability, quantify modification magnitudes, and model how anthropogenic pressures interact with natural forcing to alter sedimentary system trajectories. This work advances predictive capacity for the Anthropocene while providing essential knowledge for environmental management and sustainable resource use.</p>
-
-<h3>From Provenance to Diagenesis: The Complete Sedimentary Record</h3>
-
-<p>A distinctive strength of sedimentary petrology is its capacity to track sediment evolution from source to burial. The composition and texture that sediments inherit from source areas, acquire during transport, and retain or modify during deposition <strong>fundamentally control their subsequent diagenetic pathways</strong>. This pre-depositional inheritance determines which minerals will dissolve, which will precipitate as cements, and how porosity-permeability will evolve during burial.</p>
-
-<p>My work demonstrates these linkages: quartz-rich sediments resist mechanical compaction while feldspar- and lithic-rich sediments are prone to chemical alteration; hydraulic sorting during deposition creates systematic compositional variations that predispose early cementation patterns; and provenance-constrained forward modelling can predict reservoir quality in frontier basins lacking well control (<a href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">Ramírez et al., 2025</a>).</p>
-
-<h4>Experimental Diagenesis and Digital Rock Physics</h4>
-
-<p>To move from observation to prediction, I supervise an experimental programme simulating early cementation under controlled conditions (<a href="https://doi.org/10.1371/journal.pone.0312479" target="_blank" rel="noopener">Janßen et al., 2024</a>). Laboratory experiments reveal that grain size strongly controls cement distribution: fine-grained layers show ~28% calcite cement versus ~6% in coarse layers under identical chemical conditions—a finding with direct implications for predicting reservoir heterogeneity.</p>
-
-<p>Integration of <strong>digital rock physics</strong> with experimental diagenesis extends these insights to reservoir scales. By combining microCT imaging with digital sedimentary petrology modelling, we simulate deposition, cementation, and compaction in 3D—predicting porosity, permeability, and mechanical behaviour where physical samples are unavailable. Compaction simulations demonstrate how early cementation stabilises grain frameworks during burial, providing quantitative constraints for reservoir quality prediction.</p>
-
-<p>These experimental and digital results directly inform <strong>carbon capture and storage (CCS)</strong> applications, constraining mineral trapping mechanisms and injectivity evolution in storage formations.</p>
-
-<h3>Applications to the Energy Transition</h3>
-
-<p>The integration of quantitative provenance analysis, sediment generation concepts, and diagenetic modelling provides a complete workflow for subsurface prediction—from surface processes controlling sediment input, through depositional architecture, to burial transformation of reservoir properties:</p>
-
-<ul>
-    <li><strong>Hydrocarbon exploration:</strong> Pre-depositional controls on reservoir quality demonstrated through Triassic analogues in Spain (<a href="https://doi.org/10.1016/j.marpetgeo.2013.12.004" target="_blank" rel="noopener">Henares et al., 2014</a>; <a href="https://doi.org/10.1306/04041615103" target="_blank" rel="noopener">2016</a>), SE Germany (<a href="https://doi.org/10.1111/sed.12913" target="_blank" rel="noopener">Ravidà et al., 2021</a>; <a href="https://doi.org/10.1016/j.sedgeo.2023.106408" target="_blank" rel="noopener">2023</a>), aeolian reservoirs in Namibia (<a href="https://doi.org/10.1016/j.marpetgeo.2024.107044" target="_blank" rel="noopener">Salomon et al., 2024</a>), and forward modelling in the Colombian Caribbean (<a href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">Ramírez et al., 2025</a>)</li>
-    <li><strong>Geothermal energy:</strong> Collaboration with Prof. Carlos Vargas demonstrated that geothermal resources could cover 1.1–4.3× residential electricity demand for megacities (<a href="https://doi.org/10.1038/s43247-022-00386-w" target="_blank" rel="noopener">Vargas et al., 2022</a>—Nature Communications' 10 most influential papers, Earth Day 2022). A €500,000 LfU Bavaria project is developing reservoir models for Mesozoic successions in northern Bavaria</li>
-    <li><strong>CO₂ storage and hydrogen:</strong> Assessing reservoir suitability including fluid-rock interactions, injectivity evolution, and seal integrity—with experimental diagenesis providing quantitative constraints on mineralisation rates</li>
-</ul>
-
-<h3>Analytical Profile</h3>
-
-<p>My research integrates multiple analytical techniques, each extracting different information from the sedimentary record:</p>
-
-<ul>
-    <li><strong>Sedimentary petrography:</strong> Quantitative point-counting (Gazzi-Dickinson methodology); framework composition records source lithology proportions and weathering intensity</li>
-    <li><strong>Raman spectroscopy:</strong> Automated petrographic point-counting, heavy mineral identification, grain varietal analysis, cement characterisation, fluid inclusion analysis</li>
-    <li><strong>Heavy mineral analysis:</strong> Optical identification plus automated Raman for varietal studies; heavy minerals preserve signatures of specific source lithologies invisible in framework modes</li>
-    <li><strong>Detrital geochemistry:</strong> Bulk-rock XRF; single-grain LA-ICP-MS for amphibole, pyroxene, garnet, rutile, apatite, titanite, and chrome-spinel—fingerprinting individual source units</li>
-    <li><strong>Detrital geochronology:</strong> U-Pb dating of zircon, apatite, and rutile for provenance constraints and maximum depositional ages</li>
-    <li><strong>Low-temperature thermochronology:</strong> Fission-track and (U-Th)/He dating for reconstructing exhumation pathways, erosion rates, and unroofing histories of source terranes—providing direct constraints on the progressive exposure of deeper crustal levels</li>
-    <li><strong>Diagenetic analysis:</strong> SEM-EDS, cathodoluminescence, fluid inclusions, stable isotopes (δ¹³C, δ¹⁸O)—reconstructing burial and cementation histories</li>
-    <li><strong>Digital rock physics:</strong> MicroCT integrated with digital sedimentary petrology for 3D simulation of diagenetic processes</li>
-    <li><strong>Numerical modelling:</strong> Forward diagenetic modelling (Touchstone); sediment flux simulations (BQART); paleodrainage reconstruction</li>
-</ul></div></details></div>
-  </div>
-</section>
-
-<section class="band" id="teaching" aria-labelledby="h-teaching">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Teaching</p>
-      <h2 id="h-teaching">Three courses, three learning platforms</h2>
-      <p class="lede">Each lecture course at FAU has its own platform: modules that follow the lectures, self-assessment quizzes, weekly assignments, exam practice and podcast episodes. Text is in English, with German on the main pages.</p>
-    </div>
-    <div class="platforms">
-      <article class="plat" style="--c:var(--pin)">
-        <div><p class="lvl">BSc course, Sandstone Petrography (AS I)</p><h3>Sedimentary Petrology</h3></div>
-        <p>Composition, provenance and diagenesis of siliciclastic sediments, from the tectonic setting of the source to reservoir quality.</p>
-        <ol>
-          <li>Course skeleton: source to sink</li><li>Tectonic controls</li><li>Climate</li><li>Lithology and framework grains</li><li>Sediment transport</li><li>Sandstone diagenesis, in five parts</li>
-        </ol>
-        <div class="go"><p class="feat">Quizzes, two podcast episodes, assignments with interactive infographics, practice exams and a glossary.</p>
-        <a class="btn" href="https://caraxxhub.github.io/Sedimentary-Petrology/" target="_blank" rel="noopener">Sign in to Sedimentary Petrology</a></div>
-      </article>
-      <article class="plat" style="--c:var(--blue)">
-        <div><p class="lvl">MSc course, Seismo- und Sequenzstratigraphie (AS-F1 / GT-F1)</p><h3>Sequence Stratigraphy</h3></div>
-        <p>Why depositional systems move basinward or landward, from accommodation and supply to surfaces, systems tracts and Wheeler diagrams.</p>
-        <ol>
-          <li>Course skeleton</li><li>Why shorelines move</li><li>History and basic concepts</li><li>Controlling factors</li><li>Lithostratigraphy vs sequence stratigraphy</li><li>Sequence stratigraphic surfaces</li>
-        </ol>
-        <div class="go"><p class="feat">Weekly assignments in a core and an extended version, and a drawing tool for Wheeler diagrams.</p>
-        <a class="btn" href="https://caraxxhub.github.io/sequence-stratigraphy/" target="_blank" rel="noopener">Sign in to Sequence Stratigraphy</a></div>
-      </article>
-      <article class="plat" style="--c:var(--accent)">
-        <div><p class="lvl">MSc course, with Prof. Dr. Michael Joachimski</p><h3>Sedimentary Geochemistry</h3></div>
-        <p>Isotope geochemistry and palaeoenvironmental reconstruction from sedimentary archives, taught through the great extinctions.</p>
-        <ol class="from1">
-          <li>Introduction to isotopes</li><li>Carbon and oxygen isotopes</li><li>Carbonate diagenesis</li><li>Clumped isotopes and the Late Ordovician extinction</li><li>Boron isotopes and the end-Permian extinction</li>
-        </ol>
-        <div class="go"><p class="feat">Five podcast episodes and exam simulations. Modules on strontium, neodymium, uranium and trace elements follow later in the term.</p>
-        <a class="btn" href="https://caraxxhub.github.io/sedimentary-geochemistry/" target="_blank" rel="noopener">Sign in to Sedimentary Geochemistry</a></div>
-      </article>
-    </div>
-    <p class="access"><strong>Access for enrolled students.</strong> Nothing changes: you sign in on each platform with the FAU IdM or Teams address you are enrolled with, as before. GeoCaraxx only links to the platforms and holds no accounts. Podcast audio is AI-generated from scripts I write. If you teach or study elsewhere and want access, write to me.</p>
-
-    <div class="cols">
-      <div>
-        <h3>Courses at FAU since 2016</h3>
-        <ul class="plain">
-          <li>Sedimentary petrology</li><li>Sequence stratigraphy</li><li>Geochemistry of siliciclastic sediments</li><li>Diagenesis of siliciclastic rocks</li><li>Analytical methods in clastic diagenesis</li><li>Contribution to the MSc programme GeoThermie/GeoEnergie <span>(Geothermie-Allianz Bayern)</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Supervision</h3>
-        <ul class="plain">
-          <li>Stefan Liedel, doctoral thesis, ongoing <span>Numerical models for sediment generation and transfer in active tectonic regions: Colombia and Calabria</span></li>
-          <li>Dr. Meike Janßen, 2024 <span>Experimental diagenesis: calcite mineral fixing in sand samples and application to carbon capture and storage</span></li>
-          <li>Dr. Domenico Ravidà, 2021, co-supervised <span>Continental Permian–Triassic successions in southeast Germany</span></li>
-          <li>Dr. Amelie Feder, 2020, co-supervised <span>Fluvio-aeolian interaction and early diagenesis, Sossusvlei, Namibia</span></li>
-          <li>Dr. Saturnina Henares, 2016, co-supervised at Granada <span>Diagenetically induced heterogeneity in Triassic red beds</span></li>
-          <li>16 MSc and BSc theses at FAU <span>from Namibia and Colombia to the Bavarian Triassic</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="small" style="margin-top:1.5rem">Thinking about an MSc or doctoral project in sedimentary petrology, provenance or diagenesis? Send a CV and a short note on what interests you.</p>
-  </div>
-</section>
-
-<section class="band alt" id="field" aria-labelledby="h-field">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Field course</p>
-      <h2 id="h-field">Almería and Guadix basins, 15–24 March 2027</h2>
-      <p class="lede">Basin analysis and sequence stratigraphy in the Neogene basins of the Betic Cordillera. Students learn to read stratigraphic architecture straight from outcrop, in clastic successions that are reservoir analogues.</p>
-    </div>
-    <figure class="pano">
-      <img src="assets/tabernas-panorama.jpg" width="2000" height="328" alt="Annotated south to north panorama of the Tabernas Basin showing alluvial fan, delta and patch-reef, and slope to deep-water turbidite units above the basement.">
-      <figcaption>South to north panorama of the Tabernas Basin: Unit I alluvial fan, Unit II delta and patch reef, Unit III slope and deep-water turbidites, above the Alborán Domain basement. From the FAU field guide (Caracciolo et al., 2025).</figcaption>
-    </figure>
-    <dl class="facts">
-      <div><dt>Places</dt><dd>14 students</dd></div>
-      <div><dt>Register by</dt><dd>15 December 2026</dd></div>
-      <div><dt>Travel</dt><dd>Nuremberg to Málaga, direct</dd></div>
-      <div><dt>Cost</dt><dd>€400–450, to be confirmed</dd></div>
-    </dl>
-    <ul class="days">
-      <li><h3>Tabernas: coastal systems</h3><p>Stacked Gilbert-type deltas, carbonate–siliciclastic interaction and a seismic-scale incised valley with transgressive fill.</p></li>
-      <li><h3>Tabernas: deep water</h3><p>The Solitary Channel, confined and unconfined turbidite systems, mass-transport deposits and the Gordo megabed.</p></li>
-      <li><h3>Sorbas: the Messinian</h3><p>Shoreface deposits and shoreline trajectories, selenite gypsum of the salinity crisis, and precession-paced cyclicity.</p></li>
-      <li><h3>Guadix and Cabo de Gata</h3><p>An endorheic basin responding to uplift and drainage reorganisation, then the volcanic province and its marine cover.</p></li>
-    </ul>
-    <p style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center"><a class="btn" href="https://caraxxhub.github.io/almeria-fieldtrip-2027/" target="_blank" rel="noopener">Open the registration page</a><span class="small">The course is part of the FAU MSc programme. I also run tailored field courses for industry, in the Betics, the Alpine Molasse Basin and the Calabrian Arc.</span></p>
-  </div>
-</section>
-
-<section class="band" id="school" aria-labelledby="h-school">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Training for researchers and industry</p>
-      <h2 id="h-school">School of Sandstone Reservoirs</h2>
-      <p class="lede">A five-day school that follows sandstone from sediment generation through deposition and diagenesis to reservoir quality, with applications to hydrocarbons, geothermal energy and CO₂ and hydrogen storage. Founded in 2017 as the School on Controls on Sandstone Diagenesis; renamed in 2025.</p>
-    </div>
-    <dl class="metrics" style="margin-top:0">
-      <div><dd>6</dd><dt>editions, 2018 to 2026</dt></div>
-      <div><dd>180+</dd><dt>PhD students, postdocs and industry professionals trained</dt></div>
-      <div><dd>3</dd><dt>host universities: FAU, Iowa, Granada</dt></div>
-    </dl>
-    <ol class="editions">
-      <li><b>2018</b><span>FAU Erlangen</span></li><li><b>2019</b><span>FAU Erlangen</span></li><li><b>2022</b><span>FAU Erlangen</span></li><li><b>2023</b><span>University of Iowa</span></li><li><b>2024</b><span>University of Granada</span></li><li><b>2026</b><span>FAU Erlangen</span></li>
-    </ol>
-    <div class="cols" style="margin-top:0">
-      <div>
-        <h3>What the week covers</h3>
-        <ul class="plain">
-          <li>External forcing, weathering and sediment generation models</li>
-          <li>Compaction, clay and carbonate cements, quartz cementation, grain coats</li>
-          <li>Burial, stress and thermal history modelling</li>
-          <li>Forward modelling of diagenesis and reservoir quality <span>hands-on, with Touchstone</span></li>
-          <li>Core and well workshops <span>braided and meandering river systems</span></li>
-          <li>Geothermal reservoirs, CO₂ storage and mineral reactions</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Course leaders</h3>
-        <ul class="plain faculty">
-          <li>Luca Caracciolo <span>FAU Erlangen-Nürnberg</span></li>
-          <li>Linda M. Bonnell <span>Geocosm LLC</span></li>
-          <li>Robert H. Lander <span>Geocosm LLC</span></li>
-          <li>William A. Heins <span>Getech Group</span></li>
-          <li>Steve Crews <span>Chargerisk LLC, resident lecturer</span></li>
-        </ul>
-        <p style="margin-top:1.5rem"><a class="btn ghost" href="https://sandstonereservoirs.rocks/" target="_blank" rel="noopener">Visit sandstonereservoirs.rocks</a></p>
-      </div>
-    </div>
-    <div class="flyers">
-      <img src="assets/ssr-1.jpg" alt="Flyer of the 1st school, 2018" loading="lazy"><img src="assets/ssr-2.jpg" alt="Flyer of the 2nd school, 2019" loading="lazy"><img src="assets/ssr-3.jpg" alt="Flyer of the 3rd school, 2022" loading="lazy"><img src="assets/ssr-4.jpg" alt="Flyer of the 4th school, 2023" loading="lazy"><img src="assets/ssr-5.jpg" alt="Flyer of the 5th school, 2024" loading="lazy">
-    </div>
-    <div class="cols">
-      <div>
-        <h3>Other schools and short courses</h3>
-        <ul class="plain">
-          <li>Heavy Mineral School <span>Milano-Bicocca 2013 and 2017, University of Iowa 2022 and 2025</span></li>
-          <li>Sediment Provenance School <span>Universidad EAFIT, Medellín: 2018, 2019, 2025</span></li>
-          <li>Open questions and future perspectives in Quantitative Provenance Analysis <span>IAS Dubrovnik 2023</span></li>
-          <li>Courses for geological surveys and companies <span>INGEMMET, ANH, ACGGP, Noble Energy, Pertamina, Petronas</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Working Group on Sediment Generation</h3>
-        <p>I co-founded the group in 2010 and coordinate it. It is an international network of sedimentary geologists that has met in Rende, Göttingen, Leuven, Dublin, Milan and London, and produced special volumes in <em>Sedimentary Geology</em> (2016) and <em>Earth-Science Reviews</em> (2020).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="tools" aria-labelledby="h-tools">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Tools</p>
-      <h2 id="h-tools">Software I build for teaching and research</h2>
-      <p class="lede">Browser tools that run without installation. Some are live inside the course platforms; others are still on the bench.</p>
-    </div>
-    <ul class="tools">
-      <li><span class="tag live">Live, in the course platform</span><h3>Wheeler diagram studio</h3><p>Draw surfaces and systems tracts on a cross-section and project stratal terminations into time. Used for practice and for the timed exam in Sequence Stratigraphy.</p></li>
-      <li><span class="tag live">Live, in the course platforms</span><h3>Course podcasts</h3><p>Two-voice episodes that walk through a lecture or a paper in plain language, with full transcripts. Seven episodes so far.</p></li>
-      <li><span class="tag live">Live, in the course platform</span><h3>Interactive exams and infographics</h3><p>Exam simulations built on real case studies, and infographics such as the Niger and Benue sediment budget used in the transport assignment.</p></li>
-      <li><span class="tag">On the bench</span><h3>Petrographic point counter</h3><p>A web application for point counting thin sections and exporting the counts.</p></li>
-      <li><span class="tag">On the bench</span><h3>Grain segmentation</h3><p>Browser-based segmentation of grains in sample images, with coordinates exported for LA-ICP-MS and Raman sessions.</p></li>
-      <li><span class="tag">On the bench</span><h3>Radial plots for fission-track data</h3><p>A plotting tool for apatite fission-track single-grain ages.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band" id="publications" aria-labelledby="h-pubs">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Publications</p>
-      <h2 id="h-pubs">47 articles, 2009 to 2025</h2>
-      <p class="lede">Peer-reviewed articles in international journals and book series, followed by four editorials, comments and replies. The list follows my CV of November 2026, checked against Crossref and OpenAlex.</p>
-    </div>
-    <div class="pubctl">
-      <input type="search" id="pubq" placeholder="Search title, author or journal" aria-label="Search publications">
-      <label for="pubfirst"><input type="checkbox" id="pubfirst"> First or single author only</label>
-      <span class="small" id="pubcount" aria-live="polite">51 shown</span>
-    </div>
-    <div id="publist">
-<div class="pubyear" data-year="2025"><h3>2025</h3><ol><li data-first="1">Caracciolo, L., Stollhofen, H., Garzanti, E., Vainer, S., Limonta, M., Hatzenbühler, D., Liedel, S., Vermeesch, P., Joachimski, M.M. (2025). Neogene sedimentary processes forming the Namib Sand Sea. <em>Earth-Science Reviews</em> 271, 105247. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2025.105247" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2025.105247</a></li><li data-first="0">Villamizar-Escalante, N., von Hagke, C., Muto, F., Caracciolo, L., Dremel, F., et al. (2025). Slab length and slab tearing control asymmetric exhumation of the Calabrian Arc. <em>Earth-Science Reviews</em>, 105255. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2025.105255" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2025.105255</a></li><li data-first="0">Ramírez, V., Jaramillo, J.M., Caracciolo, L., Lander, R., Bonnell, L., Ramírez, M., et al. (2025). Diagenetic forward modelling of beach sediments from the Colombian Caribbean Margin: controlling factors on reservoir properties. <em>Marine and Petroleum Geology</em>, 107487. <a class="doi" href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">doi:10.1016/j.marpetgeo.2025.107487</a></li><li data-first="1">Caracciolo, L., Hatzenbühler, D., Chew, D., Weltje, G.J., Liedel, S., Vermeesch, P., et al. (2025). Understanding sedimentary processes in the uphill catchment of source-to-sink systems: an example from the Sierra Nevada de Santa Marta (NE Colombia). <em>Earth-Science Reviews</em>, 105136. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2025.105136" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2025.105136</a></li><li data-first="0">Isla, M., Schwarz, E., Caracciolo, L., Remírez, M.N., Veiga, G.D., Finzel, E. (2025). Documenting a coastal sediment routing tract in the sedimentary record: implications for coastal palaeogeography and sand distribution patterns. <em>Sedimentology</em> 72(3), 844–870. <a class="doi" href="https://doi.org/10.1111/sed.13262" target="_blank" rel="noopener">doi:10.1111/sed.13262</a></li><li data-first="0">Feil, S., von Eynatten, H., Chew, D., Schönig, J., Dunkl, I., Caracciolo, L., Muto, F. (2025). Miocene provenance and drainage evolution of the northern Calabrian forearc basins, Southern Italy. <em>Geological Magazine</em> 162, e55. <a class="doi" href="https://doi.org/10.1017/s0016756825100411" target="_blank" rel="noopener">doi:10.1017/s0016756825100411</a></li></ol></div>
-<div class="pubyear" data-year="2024"><h3>2024</h3><ol><li data-first="0">Liedel, S., Caracciolo, L., Restrepo, J.C., Weltje, G.J., Lucà, F., Beltrán-Triviño, A., Restrepo, A. (2024). A Quantitative Provenance Analysis (QPA) approach to quantify controls on sediment generation and sediment flux in the upper reaches of the Magdalena River (Colombia): 1. Natural and anthropic controls on the sand fraction. <em>JGR Earth Surface</em>. <a class="doi" href="https://doi.org/10.1029/2023JF007369" target="_blank" rel="noopener">doi:10.1029/2023JF007369</a></li><li data-first="0">Liedel, S., Caracciolo, L., Restrepo, J.C., Beltrán-Triviño, A., Restrepo, A., Szczerba, M. (2024). A Quantitative Provenance Analysis (QPA) approach to quantify controls on sediment generation and sediment flux in the upper reaches of the Magdalena River (Colombia): 2. Lithological control on contribution to silt- to clay-sized fractions. <em>JGR Earth Surface</em>. <a class="doi" href="https://doi.org/10.1029/2023JF007379" target="_blank" rel="noopener">doi:10.1029/2023JF007379</a></li><li data-first="0">Karloniene, D., Caracciolo, L., Pupienis, D. (2024). Unveiling coastal dynamics: investigating beach sediment distribution patterns along the Lithuanian Baltic Sea coast through heavy mineral analysis. <em>Marine Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.margeo.2024.107320" target="_blank" rel="noopener">doi:10.1016/j.margeo.2024.107320</a></li><li data-first="0">Janßen, M., Caracciolo, L., Lander, R., Bonnell, L., van Geldern, R., Munnecke, A., Stollhofen, H. (2024). From loose sand to sandstone: an experimental approach on early calcite precipitation in sands of siliciclastic and mixed carbonate-siliciclastic composition. <em>PLOS ONE</em>. <a class="doi" href="https://doi.org/10.1371/journal.pone.0312479" target="_blank" rel="noopener">doi:10.1371/journal.pone.0312479</a></li><li data-first="0">Salomon, E., Caracciolo, L., Stollhofen, H., Bonnell, L.M., Lander, R.H. (2024). Burial of a sand sea: geodynamic controls on heterogeneous compaction and cementation of the Jurassic Etjo Formation, Namibia. <em>Marine and Petroleum Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.marpetgeo.2024.107044" target="_blank" rel="noopener">doi:10.1016/j.marpetgeo.2024.107044</a></li><li data-first="0">Yeste, L.M., Gil-Ortiz, M., Garcia-Garcia, F., Viseras, C., McDougall, N., Cabello, P., Caracciolo, L. (2024). Tidal versus fluvial point bars: key features from the integration of outcrop, core and wireline log information of Triassic examples. <em>The Depositional Record</em>. <a class="doi" href="https://doi.org/10.1002/dep2.282" target="_blank" rel="noopener">doi:10.1002/dep2.282</a></li><li data-first="0">Viseras Alarcón, C., Cabello, P., Yeste, L.M., Alcalde, J., López-Blanco, M., Cuevas, J.L., Gil-Ortiz, M., Caracciolo, L., et al. (2024). Sedimentology for energy transition: SOSGAS project, an example of workflow approach to reservoir quality assessment. <em>Geogaceta</em> 76, 15–18. <a class="doi" href="https://doi.org/10.55407/geogaceta104487" target="_blank" rel="noopener">doi:10.55407/geogaceta104487</a></li></ol></div>
-<div class="pubyear" data-year="2023"><h3>2023</h3><ol><li data-first="0">Vermeesch, P., Lipp, A., Hatzenbühler, D., Caracciolo, L., Chew, D. (2023). Multidimensional scaling of varietal data in sedimentary provenance analysis. <em>JGR Earth Surface</em>. <a class="doi" href="https://doi.org/10.1029/2022JF006992" target="_blank" rel="noopener">doi:10.1029/2022JF006992</a></li><li data-first="0">Janßen, M., Caracciolo, L., Bonnell, L.M., Lander, R.H., Munnecke, A., Muto, F., Stollhofen, H. (2023). Climatic, depositional and environmental controls on early carbonate cementation in fluvial and shallow marine sandstones. <em>Marine and Petroleum Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.marpetgeo.2023.106433" target="_blank" rel="noopener">doi:10.1016/j.marpetgeo.2023.106433</a></li><li data-first="0">Ravidà, D.C.G., Caracciolo, L., Heins, W.A., Stollhofen, H. (2023). Towards improved discrimination and correlation of Permian–Early Triassic sediments in Central Europe: a chemostratigraphic approach. <em>Sedimentary Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2023.106408" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2023.106408</a></li></ol></div>
-<div class="pubyear" data-year="2022"><h3>2022</h3><ol><li data-first="0">Hatzenbühler, D., Caracciolo, L., Weltje, G.J., Piraquive, A., Regelous, M. (2022). Lithologic, geomorphic, and climatic controls on sand generation from volcanic rocks in the Sierra Nevada de Santa Marta massif (NE Colombia). <em>Sedimentary Geology</em> 429. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2021.106076" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2021.106076</a></li><li data-first="0">Vargas, C.A., Caracciolo, L., Ball, P.J. (2022). Geothermal energy as a means to decarbonize the energy mix of megacities. <em>Communications Earth &amp; Environment</em> 3, 66 (Nature Portfolio). <a class="doi" href="https://doi.org/10.1038/s43247-022-00386-w" target="_blank" rel="noopener">doi:10.1038/s43247-022-00386-w</a> <span class="pubnote">Colombian Academy of Sciences award; highlighted by the journal for Earth Day 2022</span></li><li data-first="0">Walsh, E., Caracciolo, L., Ravidà, D., Burrough, S., Thomas, D. (2022). Holocene fluvial depositional regimes of the Huab River, Skeleton Coast, Namibia. <em>Earth Surface Processes and Landforms</em>. <a class="doi" href="https://doi.org/10.1002/esp.5349" target="_blank" rel="noopener">doi:10.1002/esp.5349</a></li></ol></div>
-<div class="pubyear" data-year="2021"><h3>2021</h3><ol><li data-first="1">Caracciolo, L., Ravidà, D.C.G., Chew, D.M., Janßen, M., Lünsdorf, N.K., Heins, W.A., Stephan, T., Stollhofen, H. (2021). Reconstructing environmental signals across the Permian–Triassic boundary in the SE Germanic Basin: a Quantitative Provenance Analysis (QPA) approach. <em>Global and Planetary Change</em>, 103631. <a class="doi" href="https://doi.org/10.1016/j.gloplacha.2021.103631" target="_blank" rel="noopener">doi:10.1016/j.gloplacha.2021.103631</a></li><li data-first="0">Ravidà, D.C.G., Caracciolo, L., Heins, W.A., Stollhofen, H. (2021). Reconstructing environmental signals across the Permian–Triassic boundary in the SE Germanic Basin: paleodrainage modelling and quantification of sediment flux. <em>Global and Planetary Change</em>. <a class="doi" href="https://doi.org/10.1016/j.gloplacha.2021.103632" target="_blank" rel="noopener">doi:10.1016/j.gloplacha.2021.103632</a></li><li data-first="0">Ravidà, D.C.G., Caracciolo, L., Henares, S., Janßen, M., Stollhofen, H. (2021). Drainage and environmental evolution across the Permo–Triassic boundary in the south-east Germanic Basin (north-east Bavaria). <em>Sedimentology</em>. <a class="doi" href="https://doi.org/10.1111/sed.12913" target="_blank" rel="noopener">doi:10.1111/sed.12913</a></li></ol></div>
-<div class="pubyear" data-year="2020"><h3>2020</h3><ol><li data-first="1">Caracciolo, L. (2020). Sediment generation and sediment routing systems from a quantitative provenance analysis perspective: review, application and future development. <em>Earth-Science Reviews</em> 209, 103226. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2020.103226" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2020.103226</a></li><li data-first="0">Chew, D., O'Sullivan, G., Caracciolo, L., Mark, C., Tyrrell, S. (2020). Sourcing the sand: accessory mineral fertility, analytical and other biases in detrital U-Pb provenance analysis. <em>Earth-Science Reviews</em> 202, 103093. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2020.103093" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2020.103093</a></li><li data-first="0">Henares, S., Donselaar, M.E., Caracciolo, L. (2020). Depositional controls on sediment properties in dryland rivers: influence on near-surface diagenesis. <em>Earth-Science Reviews</em>. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2020.103297" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2020.103297</a></li><li data-first="1">Caracciolo, L., Andò, S., Vermeesch, P., Garzanti, E., McCabe, R., Barbarano, M., Paleari, C., Rittner, M., Pearce, T. (2020). A multidisciplinary approach for the quantitative provenance analysis of siltstone: Mesozoic Mandawa Basin, southeastern Tanzania. <em>Geological Society, London, Special Publications</em> 484. <a class="doi" href="https://doi.org/10.1144/SP484-2018-136" target="_blank" rel="noopener">doi:10.1144/SP484-2018-136</a></li></ol></div>
-<div class="pubyear" data-year="2018"><h3>2018</h3><ol><li data-first="0">Feder, A., Zimmermann, R., Stollhofen, H., Caracciolo, L., Garzanti, E., Andreani, L. (2018). Fluvial-aeolian sedimentary facies, Sossusvlei, Namib Desert. <em>Journal of Maps</em>. <a class="doi" href="https://doi.org/10.1080/17445647.2018.1526719" target="_blank" rel="noopener">doi:10.1080/17445647.2018.1526719</a></li><li data-first="0">Alvan, A., Jacay, J., Caracciolo, L., Sanchez, E., Trinidad, E. (2018). Sedimentary facies analysis of the Mesozoic clastic rocks in southern Peru (Tacna, 18°S): towards a paleoenvironmental redefinition and stratigraphic reorganization. <em>Journal of South American Earth Sciences</em>. <a class="doi" href="https://doi.org/10.1016/j.jsames.2018.04.014" target="_blank" rel="noopener">doi:10.1016/j.jsames.2018.04.014</a></li><li data-first="0">Weltje, G.J., Paredis, B., Caracciolo, L., Heins, W. (2018). Quantitative analysis of crystal-interface frequencies in granitoids: implications for modelling of parent-rock texture and its influence on the properties of plutoniclastic sands. <em>Sedimentary Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2018.01.004" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2018.01.004</a></li><li data-first="0">Stalder, N., Fellin, M., Caracciolo, L., Guillong, M., Critelli, S., Winkler, W., Milli, S., Moscatelli, M. (2018). Provenance and dispersal pathways of siliciclastic sediments in the early Messinian Adriatic foreland (Central Apennines, Italy). <em>Sedimentary Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2017.09.016" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2017.09.016</a></li><li data-first="0">Drews, M.C., Bauer, W., Caracciolo, L., Stollhofen, H. (2018). Disequilibrium compaction overpressure in shales of the Bavarian Foreland Molasse Basin: results and geographical distribution from velocity-based analyses. <em>Marine and Petroleum Geology</em> 92, 37–50. <a class="doi" href="https://doi.org/10.1016/j.marpetgeo.2018.02.017" target="_blank" rel="noopener">doi:10.1016/j.marpetgeo.2018.02.017</a></li></ol></div>
-<div class="pubyear" data-year="2016"><h3>2016</h3><ol><li data-first="0">Henares, S., Caracciolo, L., Viseras, C., Fernández, J., Yeste, L. (2016). Diagenetic constraints on heterogeneous reservoir quality assessment: a Triassic outcrop analogue of meandering fluvial reservoirs. <em>AAPG Bulletin</em>. <a class="doi" href="https://doi.org/10.1306/04041615103" target="_blank" rel="noopener">doi:10.1306/04041615103</a></li><li data-first="1">Caracciolo, L., Orlando, A., Marchev, P., Critelli, S., Manetti, P., Raycheva, R., Riley, D. (2016). Provenance of Tertiary volcanoclastic sediment in NW Thrace (Bulgaria): evidence from detrital amphibole and pyroxene geochemistry. <em>Sedimentary Geology</em> 336, 120–137. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2016.01.026" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2016.01.026</a></li><li data-first="0">von Eynatten, H., Tolosana-Delgado, R., Karius, V., Bachmann, K., Caracciolo, L. (2016). Sediment generation in humid Mediterranean setting: grain-size and source-rock control on sediment geochemistry and mineralogy (Sila Massif, Calabria). <em>Sedimentary Geology</em> 336, 68–80. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2015.10.008" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2015.10.008</a></li></ol></div>
-<div class="pubyear" data-year="2015"><h3>2015</h3><ol><li data-first="1">Caracciolo, L., Orlando, A., Critelli, S., Kolios, N., Manetti, P., Marchev, P. (2015). The Tertiary Thrace Basin of SE Bulgaria and NE Greece: a review of petrological and mineralogical data of its sedimentary sequences. <em>Acta Vulcanologica</em>.</li><li data-first="0">Perri, F., Caracciolo, L., Cavalcante, F., Corrado, S., Critelli, S., Muto, F., Dominici, R. (2015). Sedimentary and thermal evolution of the Eocene–Oligocene mudrocks from south-western Thrace basin (NE Greece). <em>Basin Research</em>. <a class="doi" href="https://doi.org/10.1111/bre.12112" target="_blank" rel="noopener">doi:10.1111/bre.12112</a></li><li data-first="1">Caracciolo, L., Critelli, S., Cavazza, W., Meinhold, G., von Eynatten, H., Manetti, P. (2015). The Rhodope Zone as a primary sediment source of the southern Thrace basin (NE Greece and NW Turkey): evidence from detrital heavy minerals and implications for central-eastern Mediterranean palaeogeography. <em>International Journal of Earth Sciences</em> 104, 815–832. <a class="doi" href="https://doi.org/10.1007/s00531-014-1111-9" target="_blank" rel="noopener">doi:10.1007/s00531-014-1111-9</a></li></ol></div>
-<div class="pubyear" data-year="2014"><h3>2014</h3><ol><li data-first="0">Henares, S., Caracciolo, L., Cultrone, G., Fernández, J., Viseras, C. (2014). The role of diagenesis and depositional facies on pore system evolution in a Triassic outcrop analogue (SE Spain). <em>Marine and Petroleum Geology</em> 51, 136–151. <a class="doi" href="https://doi.org/10.1016/j.marpetgeo.2013.12.004" target="_blank" rel="noopener">doi:10.1016/j.marpetgeo.2013.12.004</a></li><li data-first="0">Ingersoll, R.V., Pratt, M.J., Davis, P.M., Caracciolo, L., Day, P.P., Hayne, P.O., Petrizzo, D.A., Gingrich, D.A., Cavazza, W., Critelli, S., Diamond, D.S., Coffey, K.T., Stang, D.M., Hoyt, J.F., Reith, R.C., Hendrix, E.D. (2014). Paleotectonics of a complex Miocene half graben formed above a detachment fault: the Diligencia basin, Orocopia Mountains, southern California. <em>Lithosphere</em> 6, 157–176. <a class="doi" href="https://doi.org/10.1130/L334.1" target="_blank" rel="noopener">doi:10.1130/L334.1</a></li><li data-first="0">Cavazza, W., Caracciolo, L., Critelli, S., d'Atri, A., Zuffa, G.G. (2014). Petrostratigraphic evolution of the Thrace Basin (Bulgaria, Greece, Turkey) within the context of Eocene–Oligocene post-collisional evolution of the Vardar–İzmir–Ankara suture zone. <em>Geodinamica Acta</em> 26, 12–26. <a class="doi" href="https://doi.org/10.1080/09853111.2013.858943" target="_blank" rel="noopener">doi:10.1080/09853111.2013.858943</a></li></ol></div>
-<div class="pubyear" data-year="2013"><h3>2013</h3><ol><li data-first="1">Caracciolo, L., Arribas, J., Ingersoll, R.V., Critelli, S. (2013). The diagenetic destruction of potentially high-quality plutoniclastic reservoirs: the Diligencia and Maniobra formations, Diligencia basin, southern California, USA. <em>Geological Society</em>, London, Special Publications 386. <a class="doi" href="https://doi.org/10.1144/SP386.9" target="_blank" rel="noopener">doi:10.1144/SP386.9</a></li><li data-first="1">Caracciolo, L., Gramigna, P., Critelli, S., Russo, F., Calzona, A.B. (2013). Petrostratigraphy of a mixed siliciclastic-carbonate depositional system (Late Miocene, southern Italy): the influence of siliciclastic sedimentation on carbonate production. <em>Sedimentary Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2012.12.002" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2012.12.002</a></li></ol></div>
-<div class="pubyear" data-year="2012"><h3>2012</h3><ol><li data-first="1">Caracciolo, L., Tolosana-Delgado, R., Le Pera, E., von Eynatten, H., Arribas, J., Tarquini, S. (2012). Influence of granitoid textural parameters on sediment composition: implications for sediment generation. <em>Sedimentary Geology</em>. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2012.07.005" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2012.07.005</a></li><li data-first="1">Caracciolo, L., von Eynatten, H., Tolosana-Delgado, R., Critelli, S., Manetti, P., Marchev, P. (2012). Petrological, geochemical and statistical analysis of Eocene–Oligocene sandstones of the Thrace basin, Greece and Bulgaria. <em>Journal of Sedimentary Research</em>. <a class="doi" href="https://doi.org/10.2110/jsr.2012.31" target="_blank" rel="noopener">doi:10.2110/jsr.2012.31</a></li></ol></div>
-<div class="pubyear" data-year="2011"><h3>2011</h3><ol><li data-first="1">Caracciolo, L., Critelli, S., Innocenti, F., Kolios, N., Manetti, P. (2011). Unravelling provenance from Eocene–Oligocene sandstones of the Thrace Basin, North-east Greece. <em>Sedimentology</em> 58, 1988–2011. <a class="doi" href="https://doi.org/10.1111/j.1365-3091.2011.01248.x" target="_blank" rel="noopener">doi:10.1111/j.1365-3091.2011.01248.x</a></li></ol></div>
-<div class="pubyear" data-year="2010"><h3>2010</h3><ol><li data-first="0">Innocenti, F., Manetti, P., Mazzuoli, R., Pertusati, P., Fytikas, M., Kolios, N., Vougioukalakis, G.E., Androulakakis, N., Critelli, S., Caracciolo, L. (2010). Geological map (scale 1:50,000) of Limnos island (Greece): explanatory notes. <em>Acta Vulcanologica</em>.</li></ol></div>
-<div class="pubyear" data-year="2009"><h3>2009</h3><ol><li data-first="1">Caracciolo, L., Le Pera, E., Muto, F., Perri, F. (2009). Sandstone petrology and mudstone geochemistry of the Peruc–Korycany Formation (Bohemian Cretaceous Basin, Czech Republic). <em>International Geology Review</em>. <a class="doi" href="https://doi.org/10.1080/00206810903429011" target="_blank" rel="noopener">doi:10.1080/00206810903429011</a></li></ol></div>
-<div class="pubyear wide"><h3>Editorials, comments and replies</h3><ol><li data-first="1">Caracciolo, L., Chew, D., Andò, S. (2020). Sediment generation and sediment routing systems (special issue introduction). <em>Earth-Science Reviews</em>, 103221. <a class="doi" href="https://doi.org/10.1016/j.earscirev.2020.103221" target="_blank" rel="noopener">doi:10.1016/j.earscirev.2020.103221</a></li><li data-first="1">Caracciolo, L., Meinhold, G., Critelli, S., von Eynatten, H., Manetti, P. (2017). Comment on Maravelis et al. “Accretionary prism–forearc interactions as reflected in the sedimentary fill of southern Thrace Basin (Lemnos Island, NE Greece)”. <em>International Journal of Earth Sciences</em>. <a class="doi" href="https://doi.org/10.1007/s00531-016-1302-7" target="_blank" rel="noopener">doi:10.1007/s00531-016-1302-7</a></li><li data-first="1">Caracciolo, L., von Eynatten, H., Garzanti, E., Weltje, G.J. (2016). Sediment generation and provenance: processes and pathways (editorial). <em>Sedimentary Geology</em> 336, 1–2. <a class="doi" href="https://doi.org/10.1016/j.sedgeo.2016.03.015" target="_blank" rel="noopener">doi:10.1016/j.sedgeo.2016.03.015</a></li><li data-first="1">Caracciolo, L., Critelli, S., Innocenti, F., Manetti, P., Kolios, N. (2012). Reply to the discussion by Maravelis and Zelilidis on “Unravelling provenance from Eocene–Oligocene sandstones of the Thrace Basin, North-east Greece”. <em>Sedimentology</em>. <a class="doi" href="https://doi.org/10.1111/j.1365-3091.2012.01368.x" target="_blank" rel="noopener">doi:10.1111/j.1365-3091.2012.01368.x</a></li></ol></div>
-    </div>
-    <p class="small" id="pubnone" hidden>No article matches. Clear the search to see the full list.</p>
-  </div>
-</section>
-
-<section class="band alt" id="about" aria-labelledby="h-about">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">About</p>
-      <h2 id="h-about">Academia and industry, four countries</h2>
-    </div>
-    <div class="about">
-      <div>
-        <p>I work on how sediment is generated in source areas, routed through sedimentary systems and turned into reservoir rock. My research combines quantitative provenance analysis, sediment generation modelling, sediment routing systems across timescales, and sandstone diagenesis and reservoir quality.</p>
-        <p>After a PhD at the University of Calabria I led two EU-funded postdoctoral projects in Italy, Spain and Germany, then spent two years in industry at Chemostrat, managing the provenance and reservoir-quality unit through 26 projects on five continents. I joined FAU in 2016 and completed my Habilitation in 2023.</p>
-        <p>I am Associate Editor of <em>Marine and Petroleum Geology</em>, a member of the Scientific Advisory Board of Halliburton, and coordinator of the Working Group on Sediment Generation. Our paper on geothermal energy for megacities received the award of the Colombian Academy of Sciences and was among ten contributions highlighted by <em>Communications Earth &amp; Environment</em> for Earth Day 2022.</p>
-        <p class="small" style="margin-top:1.25rem">Languages: Italian, English, Spanish, German.</p>
-      </div>
-      <ol class="path">
-        <li><time>2005–2009</time><div>PhD in Earth Sciences, University of Calabria. Sandstone provenance of the Rhodope Massif, Bulgaria and Greece.</div></li>
-        <li><time>2009–2014</time><div>Postdoctoral researcher and PI of two EU/MIUR projects: Calabria, Complutense Madrid and Göttingen.</div></li>
-        <li><time>2014–2016</time><div>Unit Manager and Senior Geologist, Chemostrat Ltd., United Kingdom.</div></li>
-        <li><time>2016–</time><div>Akademischer Rat, GeoZentrum Nordbayern, FAU Erlangen-Nürnberg.</div></li>
-        <li><time>2023</time><div>Habilitation and Privatdozent: sediment routing systems, quantitative provenance analysis and sediment generation models.</div></li>
-      </ol>
-    </div>
-    <dl class="metrics">
-      <div><dd>47</dd><dt>journal articles, 14 as first or single author</dt></div>
-      <div><dd>21</dd><dt>h-index, Scopus, October 2026</dt></div>
-      <div><dd>€1.6M</dd><dt>raised as PI, co-PI or organiser since 2009</dt></div>
-    </dl>
-    <div class="cols">
-      <div>
-        <h3>Current and recent funding</h3>
-        <ul class="plain">
-          <li>Numerical diagenetic and reservoir quality modelling of the Mesozoic of northern Bavaria <span>Bavarian Environment Agency, 2025–2028, €500,000</span></li>
-          <li>Environmental signal propagation in sediment routing systems across the Permian–Triassic boundary <span>DFG, 2022–2026, €400,000</span></li>
-          <li>Forcing controls on sediment generation and erosion rates, Sierra Nevada de Santa Marta <span>DFG, 2021</span></li>
-          <li>MEGATHERM, geothermal energy for megacities, phase 1 Bogotá <span>DAAD, 2019–2021</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Recent keynotes</h3>
-        <ul class="plain">
-          <li>EGU General Assembly, Vienna <span>2023</span></li>
-          <li>5th Working Group on Sediment Generation, Milan <span>2022</span></li>
-          <li>ResTech 2.0 <span>2020</span></li>
-          <li>IAS Meeting of Sedimentology, Rome <span>2019</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="contact" aria-labelledby="h-contact">
-  <div class="wrap">
-    <div class="head"><p class="kicker">Contact</p><h2 id="h-contact">Write to me</h2></div>
-    <div class="contact">
-      <div><h3>E-mail</h3><p class="email" id="email">luca.caracciolo@fau.de</p><button type="button" class="copy" id="copyBtn">Copy address</button></div>
-      <div><h3>Office</h3><p>GeoZentrum Nordbayern<br>Friedrich-Alexander-Universität Erlangen-Nürnberg<br>Schlossgarten 5, 91054 Erlangen, Germany</p></div>
-      <div><h3>Elsewhere</h3><p><a href="https://orcid.org/0000-0001-5275-9834" target="_blank" rel="noopener">ORCID 0000-0001-5275-9834</a><br><a href="https://www.gzn.nat.fau.eu/applied-sedimentology/people/dr-l-caracciolo" target="_blank" rel="noopener">Page at GeoZentrum Nordbayern</a><br><a href="https://www.wgsg.info/" target="_blank" rel="noopener">Working Group on Sediment Generation</a></p></div>
-    </div>
+    <div class="head"><p class="kicker">On this site</p><h2 id="h-explore">Research, teaching and the record</h2></div>
+    <nav class="explore" aria-label="Main pages">
+      <a href="research.html#research"><h3>Research</h3><p>From mountain belt to reservoir in six stations, and my full research statement.</p></a>
+      <a href="teaching.html#teaching"><h3>Teaching</h3><p>Three learning platforms, the Almería field course and the School of Sandstone Reservoirs.</p></a>
+      <a href="publications.html#publications"><h3>Publications</h3><p>47 articles and four editorials, searchable, with links to each paper.</p></a>
+      <a href="about.html#about"><h3>About</h3><p>Career, funding, keynotes and how to reach me.</p></a>
+    </nav>
   </div>
 </section>
 </main>
+
 
 <footer><div class="wrap">GeoCaraxx is the personal site of Luca Caracciolo and not an official page of FAU. The hero image is a generative illustration of a sandstone thin section, not a photograph.</div></footer>
 
@@ -732,7 +373,7 @@ nav.addEventListener("click", function(e){ if (e.target.tagName === "A"){ nav.cl
 if ("IntersectionObserver" in window){
   var links = $$(".rail a").concat($$(".nav a"));
   var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){
-    links.forEach(function(a){ var on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("on", on); if (a.parentNode === nav){ if (on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); } });
+    links.forEach(function(a){ var on = (a.getAttribute("href").split("#")[1] || "") === en.target.id; a.classList.toggle("on", on); if (a.parentNode === nav){ if (on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); } });
   } }); }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main > section").forEach(function(s){ io.observe(s); });
 }
@@ -754,10 +395,10 @@ function filterPubs(){
     y.hidden = !any; });
   $("#pubcount").textContent = n + " shown"; $("#pubnone").hidden = n > 0;
 }
-q.addEventListener("input", filterPubs); first.addEventListener("change", filterPubs);
+if (q){ q.addEventListener("input", filterPubs); first.addEventListener("change", filterPubs); }
 
 /* ---- copy e-mail ---- */
-$("#copyBtn").addEventListener("click", function(){
+var copyBtn = $("#copyBtn"); if (copyBtn) copyBtn.addEventListener("click", function(){
   var b = this, addr = $("#email").textContent;
   function sel(){ var r = document.createRange(); r.selectNodeContents($("#email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Address selected"; }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function(){ b.textContent = "Copied"; }, sel); else sel();
@@ -899,5 +540,5 @@ if (!window.d3) { $("#pincard").innerHTML = "<p>The interactive globe could not 
 })();
 })();
 </script>
-
+</body>
 </html>

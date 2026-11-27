@@ -163,6 +163,13 @@ ul,ol{margin:0; padding:0; list-style:none}
 .statement summary{cursor:pointer; font-weight:650; margin-top:1.5rem; padding:.7rem 1rem; border:1.5px solid var(--ink); border-radius:var(--r); display:inline-block; list-style:none}
 .statement summary::-webkit-details-marker{display:none}
 .statement details[open] summary{background:var(--ink); color:var(--bg)}
+.band h1{font-size:clamp(2rem,4.6vw,3.25rem); font-weight:700}
+.explore{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 clamp(1.25rem,3vw,2.5rem)}
+@media (max-width:900px){ .explore{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .explore{grid-template-columns:minmax(0,1fr)} }
+.explore a{display:grid; gap:.5rem; align-content:start; padding:1.25rem 0 1.75rem; border-top:2px solid var(--ink); color:var(--ink); text-decoration:none}
+.explore a:hover{border-top-color:var(--accent)} .explore a:hover h3{color:var(--accent)}
+.explore h3{font-size:1.5rem} .explore p{font-size:.97rem; color:var(--ink-2)}
 .quote{font:600 clamp(1.35rem,2.6vw,1.9rem)/1.3 var(--display); max-width:30ch; margin:0 0 2.5rem; border-left:4px solid var(--accent); padding-left:1.25rem}
 
 /* teaching */
@@ -618,7 +625,7 @@ nav.addEventListener("click", function(e){ if (e.target.tagName === "A"){ nav.cl
 if ("IntersectionObserver" in window){
   var links = $$(".rail a").concat($$(".nav a"));
   var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){
-    links.forEach(function(a){ var on = a.getAttribute("href") === "#" + en.target.id; a.classList.toggle("on", on); if (a.parentNode === nav){ if (on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); } });
+    links.forEach(function(a){ var on = (a.getAttribute("href").split("#")[1] || "") === en.target.id; a.classList.toggle("on", on); if (a.parentNode === nav){ if (on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); } });
   } }); }, { rootMargin: "-45% 0px -50% 0px" });
   $$("main > section").forEach(function(s){ io.observe(s); });
 }
@@ -640,10 +647,10 @@ function filterPubs(){
     y.hidden = !any; });
   $("#pubcount").textContent = n + " shown"; $("#pubnone").hidden = n > 0;
 }
-q.addEventListener("input", filterPubs); first.addEventListener("change", filterPubs);
+if (q){ q.addEventListener("input", filterPubs); first.addEventListener("change", filterPubs); }
 
 /* ---- copy e-mail ---- */
-$("#copyBtn").addEventListener("click", function(){
+var copyBtn = $("#copyBtn"); if (copyBtn) copyBtn.addEventListener("click", function(){
   var b = this, addr = $("#email").textContent;
   function sel(){ var r = document.createRange(); r.selectNodeContents($("#email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Address selected"; }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function(){ b.textContent = "Copied"; }, sel); else sel();

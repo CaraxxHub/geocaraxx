@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Research: sediment generation, provenance and diagenesis | GeoCaraxx</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Research of Luca Caracciolo: quantitative provenance analysis, sediment generation, sediment routing systems, sandstone diagenesis and reservoir quality, with the full research statement.">
+<link rel="canonical" href="https://geocaraxx.rocks/research.html">
+<meta property="og:title" content="Research: sediment generation, provenance and diagenesis | GeoCaraxx">
+<meta property="og:description" content="Research of Luca Caracciolo: quantitative provenance analysis, sediment generation, sediment routing systems, sandstone diagenesis and reservoir quality, with the full research statement.">
+<meta property="og:url" content="https://geocaraxx.rocks/research.html">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Luca Caracciolo","honorificPrefix":"PD Dr.","jobTitle":"Privatdozent, sedimentary petrologist","affiliation":{"@type":"CollegeOrUniversity","name":"Friedrich-Alexander-Universität Erlangen-Nürnberg","department":"GeoZentrum Nordbayern"},"email":"luca.caracciolo@fau.de","sameAs":["https://orcid.org/0000-0001-5275-9834","https://sandstonereservoirs.rocks/"],"knowsAbout":["Sedimentary petrology","Quantitative provenance analysis","Sediment generation","Sediment routing systems","Sandstone diagenesis","Reservoir quality"]}
+</script>
+<style>
+/* Layout: left-aligned editorial column (max 1120px) under a sticky bar; a stratigraphic-column rail
+   doubles as section navigation on wide screens. One loud element: the cross-polarised thin section in the hero.
+   Palette from the Michel-Lévy interference chart: first-order grey ground, sensitive-tint magenta, second-order blue, quartz yellow. */
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface-2:#e2e8ec; --ink:#13212b; --ink-2:#44545f; --line:#c8d1d8;
+  --accent:#9b2c75; --accent-ink:#ffffff; --blue:#22629f; --gold:#8a6105; --pin:#c98a00;
+  --ocean:#dde6ed; --land:#b4c0c9; --grat:#c9d4dc;
+  --stage:#070b0f; --stage-ink:#f4f2ea; --stage-ink-2:#c9cdc9; --stage-accent:#f3c95a;
+  --display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1820; --surface:#14232e; --surface-2:#1b2f3c; --ink:#e9eef1; --ink-2:#a6b5c0; --line:#2b4151;
+  --accent:#ea86c6; --accent-ink:#220a1a; --blue:#7dbaf2; --gold:#f0c24f; --pin:#f3c95a;
+  --ocean:#0f222e; --land:#2e4759; --grat:#1c3443; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0d1820; --surface:#14232e; --surface-2:#1b2f3c; --ink:#e9eef1; --ink-2:#a6b5c0; --line:#2b4151;
+  --accent:#ea86c6; --accent-ink:#220a1a; --blue:#7dbaf2; --gold:#f0c24f; --pin:#f3c95a;
+  --ocean:#0f222e; --land:#2e4759; --grat:#1c3443; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg)}
+a{color:var(--blue); text-underline-offset:.18em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; line-height:1.08; margin:0; letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.25rem); font-weight:700}
+h3{font-size:1.3rem; font-weight:650; line-height:1.2}
+p{margin:0}
+ul,ol{margin:0; padding:0; list-style:none}
+.wrap{max-width:1120px; margin-inline:auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.band.alt{background:var(--surface)}
+.lede{font-size:1.2rem; color:var(--ink-2); max-width:62ch; margin-top:1rem}
+.head{display:grid; gap:.25rem; margin-bottom:2.5rem}
+.kicker{font-size:.95rem; color:var(--accent); font-weight:600}
+.small{font-size:.9rem; color:var(--ink-2)}
+.mono{font-family:var(--mono); font-size:.82rem; font-variant-numeric:tabular-nums}
+.btn{display:inline-flex; align-items:center; gap:.5rem; font:600 1rem/1 var(--body); padding:.8rem 1.15rem; border-radius:var(--r); border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); text-decoration:none; cursor:pointer}
+.btn:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+/* header */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:60px}
+.brand{font:750 1.35rem/1 var(--display); color:var(--ink); text-decoration:none; letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.nav{display:flex; gap:1.35rem}
+.nav a{color:var(--ink); text-decoration:none; font-weight:550; font-size:.95rem; padding-block:.4rem}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--accent)}
+.menu{display:none; font:600 .95rem var(--body); background:none; border:1.5px solid var(--line); color:var(--ink); border-radius:var(--r); padding:.5rem .8rem; cursor:pointer}
+@media (max-width:900px){
+  .menu{display:block}
+  .nav{position:absolute; left:0; right:0; top:100%; flex-direction:column; gap:0; background:var(--surface); border-bottom:1px solid var(--line); padding:.5rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px))}
+  .nav:not(.open){display:none}
+  .nav a{padding:.7rem 0; border-bottom:1px solid var(--line)}
+}
+
+/* strat column rail */
+.rail{position:fixed; left:max(14px,env(safe-area-inset-left,0px)); top:50%; transform:translateY(-50%); z-index:15; width:46px; display:none; border:1.5px solid var(--ink); background:var(--surface)}
+@media (min-width:1400px){ .rail{display:block} }
+.rail a{display:block; position:relative; height:var(--h,34px); border-bottom:1.5px solid var(--ink); color:var(--ink-2)}
+.rail a:last-child{border-bottom:0}
+.rail a span{position:absolute; left:calc(100% + 10px); top:50%; transform:translateY(-50%); white-space:nowrap; font:600 .8rem var(--body); color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:.2rem .5rem; border-radius:4px; opacity:0; pointer-events:none}
+.rail a:hover span,.rail a:focus-visible span,.rail a.on span{opacity:1}
+.rail a.on{background-color:color-mix(in srgb,var(--accent) 28%,var(--surface)); color:var(--ink)}
+.l-sand{background-image:radial-gradient(currentColor 1px,transparent 1.4px); background-size:7px 7px}
+.l-mud{background-image:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 6px)}
+.l-lime{background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px); background-size:14px 9px}
+.l-cong{background-image:radial-gradient(circle,transparent 2.4px,currentColor 2.6px,transparent 3.4px); background-size:12px 11px}
+.l-evap{background-image:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 7px)}
+.l-xbed{background-image:repeating-linear-gradient(-25deg,currentColor 0 1px,transparent 1px 8px)}
+.l-base{background-image:repeating-linear-gradient(45deg,currentColor 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,currentColor 0 1px,transparent 1px 9px)}
+
+/* hero: thin section */
+.hero{position:relative; background:var(--stage); color:var(--stage-ink); overflow:hidden; isolation:isolate}
+.hero canvas{position:absolute; inset:0; width:100%; height:100%; z-index:-2}
+.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(7,11,15,.94) 0%,rgba(7,11,15,.82) 38%,rgba(7,11,15,.25) 72%,rgba(7,11,15,.1) 100%)}
+.hero .wrap{padding-block:clamp(4rem,10vw,7.5rem) clamp(5.5rem,10vw,7rem)}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem); font-weight:800; letter-spacing:-.03em; max-width:12ch}
+.hero .who{font-size:1.2rem; color:var(--stage-ink-2); max-width:54ch; margin-top:1.5rem}
+.hero .who strong{color:var(--stage-ink); font-weight:650}
+.hero .cta{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2rem}
+.hero .btn{background:var(--stage-accent); border-color:var(--stage-accent); color:var(--stage)}
+.hero .btn:hover{background:var(--stage-ink); border-color:var(--stage-ink); color:var(--stage)}
+.hero .btn.ghost{background:transparent; color:var(--stage-ink); border-color:var(--stage-ink-2)}
+.hero .btn.ghost:hover{background:var(--stage-ink); color:var(--stage)}
+.stagectl{position:absolute; right:max(16px,env(safe-area-inset-right,0px)); bottom:16px; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; background:rgba(7,11,15,.8); border:1px solid rgba(244,242,234,.25); border-radius:var(--r); padding:.5rem .75rem; font-size:.82rem; color:var(--stage-ink-2); max-width:calc(100% - 32px)}
+.stagectl label{display:flex; align-items:center; gap:.5rem}
+.stagectl input[type=range]{width:130px; accent-color:var(--stage-accent)}
+.stagectl button{font:600 .82rem var(--body); background:transparent; color:var(--stage-ink); border:1px solid rgba(244,242,234,.4); border-radius:4px; padding:.3rem .55rem; cursor:pointer}
+.stagectl button[aria-pressed="true"]{background:var(--stage-accent); color:var(--stage); border-color:var(--stage-accent)}
+.stagectl output{font-family:var(--mono); min-width:3.2ch; text-align:right}
+@media (max-width:640px){ .hero::after{background:rgba(7,11,15,.8)} .hero .wrap{padding-bottom:1.5rem} .stagectl{position:static; margin:0 max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px)); max-width:none} }
+
+/* atlas */
+.atlas{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:start}
+@media (max-width:860px){ .atlas{grid-template-columns:minmax(0,1fr)} }
+.globe-box{position:relative; aspect-ratio:1; max-width:560px; width:100%; margin-inline:auto}
+.globe-box canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab}
+.globe-box canvas.drag{cursor:grabbing}
+.filters{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem}
+.chip{font:600 .9rem var(--body); padding:.45rem .85rem; border-radius:999px; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.pincard{border-top:3px solid var(--pin); background:var(--surface); padding:1.25rem 1.25rem 1.4rem; min-height:15rem}
+.band.alt .pincard{background:var(--bg)}
+.pincard h3{margin:.35rem 0 .6rem}
+.pincard ul{margin-top:.85rem; display:grid; gap:.4rem; font-size:.95rem}
+.pincard li{padding-left:1rem; position:relative}
+.pincard li::before{content:""; position:absolute; left:0; top:.65em; width:6px; height:6px; border-radius:50%; background:var(--pin)}
+.pincard h4{font:650 .9rem var(--body); margin:1rem 0 0; color:var(--ink-2)}
+.sitelists{margin-top:1.5rem; display:grid; gap:1rem}
+.sitelists h4{font:650 .9rem var(--body); margin:0 0 .5rem; color:var(--ink-2)}
+.sitelists ul{display:flex; flex-wrap:wrap; gap:.4rem}
+.legend{display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; justify-content:center; font-size:.85rem; color:var(--ink-2); margin-top:.75rem}
+.legend i{display:inline-block; width:10px; height:10px; margin-right:.4rem; vertical-align:-1px}
+.legend .lr{background:var(--pin); border-radius:50%} .legend .lt{background:var(--blue)} .legend .li{width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:10px solid var(--accent)}
+.site{font:500 .85rem var(--body); background:transparent; border:1px solid var(--line); color:var(--ink); border-radius:4px; padding:.3rem .55rem; cursor:pointer; text-align:left}
+.site:hover{border-color:var(--ink)}
+.site[aria-pressed="true"]{background:var(--pin); border-color:var(--pin); color:#1a1300}
+
+/* research */
+.profile{overflow-x:auto; margin-top:.5rem; border:1px solid var(--line); background:var(--bg); border-radius:var(--r)}
+.profile svg{display:block; min-width:680px; width:100%; height:auto}
+.s-crust{fill:var(--land)} .s-core{fill:color-mix(in srgb,var(--accent) 55%,var(--land))} .s-sea{fill:color-mix(in srgb,var(--blue) 35%,var(--bg))}
+.s-sed1{fill:color-mix(in srgb,var(--pin) 55%,var(--bg))} .s-sed2{fill:color-mix(in srgb,var(--pin) 30%,var(--land))} .s-river{fill:none; stroke:var(--blue); stroke-width:3}
+.s-line{fill:none; stroke:var(--ink); stroke-width:1.5} .s-arrow{fill:none; stroke:var(--ink); stroke-width:2}
+.s-mark circle{fill:var(--surface); stroke:var(--ink); stroke-width:2; cursor:pointer}
+.s-mark text{font:700 17px var(--body); fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none}
+.s-mark.on circle{fill:var(--accent); stroke:var(--accent)} .s-mark.on text{fill:var(--accent-ink)}
+.s-lab{font:600 13px var(--body); fill:var(--ink-2)}
+.st-row{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem}
+.st-btn{display:inline-flex; align-items:center; gap:.5rem; font:600 .92rem var(--body); padding:.5rem .8rem .5rem .5rem; border:1.5px solid var(--line); border-radius:999px; background:transparent; color:var(--ink); cursor:pointer}
+.st-n{display:grid; place-items:center; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--surface-2); font-size:.85rem}
+.st-btn[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--bg)}
+.st-btn[aria-pressed="true"] .st-n{background:var(--accent); color:var(--accent-ink)}
+.st-panel{margin-top:1.75rem; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1rem clamp(1.5rem,4vw,3.5rem)}
+.st-panel h3{grid-column:1/-1; font-size:1.7rem}
+.st-panel p{max-width:62ch}
+.st-panel dl{margin:0; display:grid; gap:1rem; align-content:start}
+.st-panel dt{font-weight:650; font-size:.9rem; color:var(--ink-2)} .st-panel dd{margin:.2rem 0 0; font-size:.95rem}
+.reflist{display:grid; gap:.3rem}
+@media (max-width:760px){ .st-panel{grid-template-columns:minmax(0,1fr)} }
+.statement{margin-top:4rem; border-top:2px solid var(--ink); padding-top:2rem; max-width:74ch}
+.statement .st-h{font-size:1.7rem; margin-bottom:1rem}
+.statement p{margin-top:1rem}
+.statement h3{margin-top:2.25rem} .statement h4{font:650 1.1rem var(--body); margin:1.75rem 0 0}
+.statement ul{margin-top:.75rem; display:grid; gap:.6rem; padding-left:1.1rem; list-style:disc}
+.statement summary{cursor:pointer; font-weight:650; margin-top:1.5rem; padding:.7rem 1rem; border:1.5px solid var(--ink); border-radius:var(--r); display:inline-block; list-style:none}
+.statement summary::-webkit-details-marker{display:none}
+.statement details[open] summary{background:var(--ink); color:var(--bg)}
+.band h1{font-size:clamp(2rem,4.6vw,3.25rem); font-weight:700}
+.explore{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 clamp(1.25rem,3vw,2.5rem)}
+@media (max-width:900px){ .explore{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .explore{grid-template-columns:minmax(0,1fr)} }
+.explore a{display:grid; gap:.5rem; align-content:start; padding:1.25rem 0 1.75rem; border-top:2px solid var(--ink); color:var(--ink); text-decoration:none}
+.explore a:hover{border-top-color:var(--accent)} .explore a:hover h3{color:var(--accent)}
+.explore h3{font-size:1.5rem} .explore p{font-size:.97rem; color:var(--ink-2)}
+.quote{font:600 clamp(1.35rem,2.6vw,1.9rem)/1.3 var(--display); max-width:30ch; margin:0 0 2.5rem; border-left:4px solid var(--accent); padding-left:1.25rem}
+
+/* teaching */
+.platforms{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem}
+@media (max-width:980px){ .platforms{grid-template-columns:minmax(0,1fr)} }
+.plat{display:grid; grid-template-rows:auto auto 1fr auto; gap:1rem; background:var(--surface); border:1px solid var(--line); border-top:5px solid var(--c); border-radius:var(--r); padding:1.4rem; min-width:0}
+.plat .lvl{font-size:.88rem; color:var(--ink-2)}
+.plat h3{font-size:1.55rem; margin-top:.2rem}
+.plat ol{display:grid; gap:.3rem; align-content:start; font-size:.95rem; counter-reset:m -1}
+.plat ol.from1{counter-reset:m 0}
+.plat ol li{counter-increment:m; display:grid; grid-template-columns:1.7rem 1fr; gap:.25rem}
+.plat ol li::before{content:counter(m); font-family:var(--mono); font-size:.8rem; color:var(--ink-2); padding-top:.2em}
+.plat .feat{font-size:.9rem; color:var(--ink-2)}
+.plat .go{display:grid; gap:.5rem}
+.plat .btn{justify-content:center}
+.access{margin-top:1.5rem; padding:1rem 1.25rem; border-left:4px solid var(--blue); background:var(--surface); font-size:.95rem; max-width:80ch}
+.cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem clamp(1.5rem,4vw,3.5rem); margin-top:3.5rem}
+@media (max-width:760px){ .cols{grid-template-columns:minmax(0,1fr)} }
+.cols h3{margin-bottom:.75rem}
+.plain li{padding:.5rem 0; border-bottom:1px solid var(--line); font-size:.97rem}
+.plain li span{color:var(--ink-2)}
+
+/* field */
+.pano{margin:0}
+.pano img{display:block; width:100%; height:auto; border-radius:var(--r)}
+.pano figcaption{font-size:.85rem; color:var(--ink-2); margin-top:.5rem; max-width:80ch}
+.facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-block:2rem}
+@media (max-width:760px){ .facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.facts div{background:var(--bg); padding:1rem 1.1rem}
+.band.alt .facts div{background:var(--surface)}
+.facts dt{font-size:.85rem; color:var(--ink-2)} .facts dd{margin:.15rem 0 0; font:650 1.15rem/1.25 var(--display)}
+.days{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem}
+@media (max-width:980px){ .days{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .days{grid-template-columns:minmax(0,1fr)} }
+.days h3{font-size:1.1rem; margin-bottom:.4rem} .days p{font-size:.95rem; color:var(--ink-2)}
+.days li{border-top:2px solid var(--ink); padding-top:.75rem}
+
+/* school */
+.editions{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-top:2px solid var(--ink); margin-block:2rem}
+@media (max-width:860px){ .editions{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.editions li{padding:.9rem .9rem 1rem 0; border-bottom:1px solid var(--line)}
+.editions b{display:block; font:700 1.5rem/1 var(--display)} .editions span{font-size:.9rem; color:var(--ink-2)}
+.flyers{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.75rem; margin-top:2rem}
+@media (max-width:760px){ .flyers{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.flyers img{display:block; width:100%; aspect-ratio:520/740; object-fit:cover; border:1px solid var(--line)}
+.faculty{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.25rem 2rem}
+@media (max-width:640px){ .faculty{grid-template-columns:minmax(0,1fr)} }
+
+/* tools */
+.tools{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(1.5rem,4vw,3.5rem)}
+@media (max-width:760px){ .tools{grid-template-columns:minmax(0,1fr)} }
+.tools li{padding:1.1rem 0; border-top:1px solid var(--line); display:grid; gap:.3rem}
+.tools p{font-size:.95rem; color:var(--ink-2)}
+.tag{justify-self:start; font:600 .78rem var(--body); padding:.15rem .5rem; border-radius:4px; border:1px solid var(--line); color:var(--ink-2)}
+.tag.live{border-color:var(--blue); color:var(--blue)}
+
+/* publications */
+.pubctl{display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; align-items:center; margin-bottom:1.5rem}
+.pubctl input[type=search]{font:1rem var(--body); padding:.65rem .8rem; border:1.5px solid var(--line); border-radius:var(--r); background:var(--surface); color:var(--ink); width:min(100%,24rem)}
+.pubctl label{display:flex; align-items:center; gap:.4rem; font-size:.95rem}
+.pubyear{display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:0 1rem; border-top:1px solid var(--line); padding-block:1rem}
+@media (max-width:640px){ .pubyear{grid-template-columns:minmax(0,1fr)} }
+.pubyear h3{font:700 1.5rem var(--display); color:var(--ink-2)}
+.pubyear.wide{grid-template-columns:minmax(0,1fr); gap:.75rem; border-top:2px solid var(--ink); margin-top:1.5rem}
+.pubyear ol{display:grid; gap:.7rem; font-size:.95rem}
+.pubyear li{max-width:82ch; overflow-wrap:anywhere}
+.doi{font-family:var(--mono); font-size:.78rem; white-space:normal}
+.pubnote{display:inline-block; font-size:.8rem; color:var(--gold); font-weight:600}
+
+/* about */
+.about{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:2rem clamp(1.5rem,5vw,4rem)}
+@media (max-width:860px){ .about{grid-template-columns:minmax(0,1fr)} }
+.about p + p{margin-top:1rem}
+.path li{display:grid; grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.7rem 0; border-top:1px solid var(--line); font-size:.97rem}
+.path time{font-family:var(--mono); font-size:.82rem; color:var(--ink-2); padding-top:.2em}
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:2.5rem}
+@media (max-width:760px){ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.metrics div{background:var(--surface); padding:1.1rem}
+.band:not(.alt) .metrics div{background:var(--bg)}
+.metrics dd{margin:0; font:750 2rem/1 var(--display); font-variant-numeric:tabular-nums} .metrics dt{font-size:.88rem; color:var(--ink-2); margin-top:.35rem}
+
+/* contact + footer */
+.contact{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem}
+@media (max-width:760px){ .contact{grid-template-columns:minmax(0,1fr)} }
+.contact h3{font-size:1rem; color:var(--ink-2); font-family:var(--body); margin-bottom:.4rem}
+.email{font:600 1.15rem var(--mono); user-select:all; overflow-wrap:anywhere}
+.copy{margin-top:.6rem; font:600 .85rem var(--body); background:transparent; border:1.5px solid var(--line); color:var(--ink); border-radius:var(--r); padding:.35rem .7rem; cursor:pointer}
+footer{border-top:1px solid var(--line); padding-block:2rem; font-size:.88rem; color:var(--ink-2)}
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./">Geo<span>Caraxx</span></a>
+    <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="./#atlas">Atlas</a><a href="research.html#research">Research</a><a href="teaching.html#teaching">Teaching</a><a href="teaching.html#field">Field</a><a href="teaching.html#school">School</a><a href="teaching.html#tools">Tools</a><a href="publications.html#publications">Publications</a><a href="about.html#about">About</a><a href="about.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Stratigraphic column of this page">
+  <a href="./#top" class="l-xbed" style="--h:38px"><span>Thin section</span></a>
+  <a href="./#atlas" class="l-sand" style="--h:44px"><span>Atlas</span></a>
+  <a href="research.html#research" class="l-cong" style="--h:40px"><span>Research</span></a>
+  <a href="teaching.html#teaching" class="l-lime" style="--h:54px"><span>Teaching</span></a>
+  <a href="teaching.html#field" class="l-sand" style="--h:34px"><span>Field course</span></a>
+  <a href="teaching.html#school" class="l-xbed" style="--h:34px"><span>School</span></a>
+  <a href="teaching.html#tools" class="l-evap" style="--h:28px"><span>Tools</span></a>
+  <a href="publications.html#publications" class="l-mud" style="--h:48px"><span>Publications</span></a>
+  <a href="about.html#about" class="l-lime" style="--h:32px"><span>About</span></a>
+  <a href="about.html#contact" class="l-base" style="--h:30px"><span>Contact</span></a>
+</nav>
+
+<main>
+<section class="band alt" id="research" aria-labelledby="h-research">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Research</p>
+      <h1 id="h-research">From mountain belt to reservoir</h1>
+      <p class="lede">Sedimentary petrology decodes the composition and texture of sediments into quantitative constraints on the processes that shaped the Earth's surface and its deeper crust. It reads upward into the history of the source and downward into burial, and it can be run forward to predict.</p>
+    </div>
+    <p class="quote">Every sand grain carries a signature of its source, of the crustal level it was exhumed from, and of its journey to burial.</p>
+    <div class="profile">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Cross-section from a mountain belt through a river and coast to a sedimentary basin, with six numbered stations that match the buttons below.">
+        <path class="s-crust" d="M0 330V150l60-30 50-62 40 36 40-56 50 70 60 42 300 35 400 65v80z"/>
+        <path class="s-core" d="M118 330c-6-70 14-150 62-190 30 20 58 100 62 190z"/>
+        <path class="s-sed2" d="M300 150l300 35 400 65v80H690L360 205z"/>
+        <path class="s-sed1" d="M300 150l300 35 400 65v38L620 232 330 168z"/>
+        <path class="s-sea" d="M600 185h400v65z"/>
+        <path class="s-line" d="M0 150l60-30 50-62 40 36 40-56 50 70 60 42 300 35 400 65"/>
+        <path class="s-river" d="M232 104c40 28 60 34 110 44s150 16 258 37"/>
+        <path class="s-arrow" d="M180 300V205m-9 12l9-12 9 12"/>
+        <path class="s-line" d="M880 172v136m-14-136h28"/>
+        <text class="s-lab" x="20" y="24">Source</text><text class="s-lab" x="400" y="24">Transfer</text><text class="s-lab" x="700" y="24">Sink and burial</text>
+        <g class="s-mark on" data-st="1"><circle cx="180" cy="180" r="17"/><text x="180" y="181">1</text></g>
+        <g class="s-mark" data-st="2"><circle cx="246" cy="76" r="17"/><text x="246" y="77">2</text></g>
+        <g class="s-mark" data-st="3"><circle cx="440" cy="136" r="17"/><text x="440" y="137">3</text></g>
+        <g class="s-mark" data-st="4"><circle cx="640" cy="166" r="17"/><text x="640" y="167">4</text></g>
+        <g class="s-mark" data-st="5"><circle cx="760" cy="262" r="17"/><text x="760" y="263">5</text></g>
+        <g class="s-mark" data-st="6"><circle cx="930" cy="296" r="17"/><text x="930" y="297">6</text></g>
+      </svg>
+    </div>
+    <div class="st-row" role="group" aria-label="Stations along the sediment routing system"><button type="button" class="st-btn" data-st="1" aria-pressed="true"><span class="st-n">1</span>Lithosphere</button><button type="button" class="st-btn" data-st="2" aria-pressed="false"><span class="st-n">2</span>Sediment generation</button><button type="button" class="st-btn" data-st="3" aria-pressed="false"><span class="st-n">3</span>Routing and signals</button><button type="button" class="st-btn" data-st="4" aria-pressed="false"><span class="st-n">4</span>Deposition</button><button type="button" class="st-btn" data-st="5" aria-pressed="false"><span class="st-n">5</span>Diagenesis</button><button type="button" class="st-btn" data-st="6" aria-pressed="false"><span class="st-n">6</span>Reservoirs and energy</button></div>
+    <article class="st-panel" id="st-1"><h3>The source is not static</h3><p>As a mountain belt is uplifted and eroded, deeper structural levels reach the surface: cover sequences first, then upper-crustal granitoids, then mid-crustal metamorphic rocks. Sediment composition records this unroofing. Detrital geochronology, thermochronology and heavy minerals preserve the thermal and metamorphic history of source rocks that have since been eroded away.</p><dl><div><dt>Methods</dt><dd>U-Pb geochronology, fission-track and (U-Th)/He thermochronology, single-grain geochemistry</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1016/j.earscirev.2025.105255" target="_blank" rel="noopener">Villamizar-Escalante et al. 2025, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1007/s00531-014-1111-9" target="_blank" rel="noopener">Caracciolo et al. 2015, <em>International Journal of Earth Sciences</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2020.103093" target="_blank" rel="noopener">Chew et al. 2020, <em>Earth-Science Reviews</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-2" hidden><h3>How much sediment, and of what composition</h3><p>Sediment generation asks how much sediment a known parent rock produces and what it is made of under given tectonic, climatic and lithological conditions. In the upper Magdalena, end-member mixing models show lithological erodibility raising sediment generation from sedimentary rocks by up to 40%, while low structural connectivity cuts the flux from metamorphic terrains by up to 60%.</p><dl><div><dt>Methods</dt><dd>Gazzi-Dickinson point counting, heavy minerals by Raman, end-member mixing, compositional data analysis</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1029/2023JF007369" target="_blank" rel="noopener">Liedel et al. 2024, <em>JGR Earth Surface</em></a></li><li><a href="https://doi.org/10.1029/2023JF007379" target="_blank" rel="noopener">Liedel et al. 2024, <em>JGR Earth Surface</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2025.105136" target="_blank" rel="noopener">Caracciolo et al. 2025, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1016/j.sedgeo.2021.106076" target="_blank" rel="noopener">Hatzenbühler et al. 2022, <em>Sedimentary Geology</em></a></li><li><a href="https://doi.org/10.1016/j.sedgeo.2012.07.005" target="_blank" rel="noopener">Caracciolo et al. 2012, <em>Sedimentary Geology</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-3" hidden><h3>What survives the journey</h3><p>Environmental signals are buffered, shredded or lost as sediment moves through a routing system. Across the Permian–Triassic boundary in the SE Germanic Basin, sediment flux rose from about 2.3 to about 7.4 Mt/yr. In the Namib, compositional signatures survive more than 11 million years of fluvial, littoral and aeolian transport. The same tools separate human modification from natural variability in modern rivers.</p><dl><div><dt>Methods</dt><dd>Palaeodrainage reconstruction, sediment flux modelling (BQART), multidimensional scaling of varietal data</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1016/j.gloplacha.2021.103631" target="_blank" rel="noopener">Caracciolo et al. 2021, <em>Global and Planetary Change</em></a></li><li><a href="https://doi.org/10.1016/j.gloplacha.2021.103632" target="_blank" rel="noopener">Ravidà et al. 2021, <em>Global and Planetary Change</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2025.105247" target="_blank" rel="noopener">Caracciolo et al. 2025, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1029/2022JF006992" target="_blank" rel="noopener">Vermeesch et al. 2023, <em>JGR Earth Surface</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2020.103226" target="_blank" rel="noopener">Caracciolo 2020, <em>Earth-Science Reviews</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-4" hidden><h3>Facies set the starting conditions</h3><p>Hydraulic sorting during transport and deposition creates systematic differences in grain size and composition between facies. These differences decide where early cements form and how heterogeneous a reservoir becomes, which is why outcrop analogues in SE Spain are central to both my research and my field teaching.</p><dl><div><dt>Methods</dt><dd>Facies analysis, outcrop analogues, integration of core and wireline logs</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1002/dep2.282" target="_blank" rel="noopener">Yeste et al. 2024, <em>The Depositional Record</em></a></li><li><a href="https://doi.org/10.1111/sed.13262" target="_blank" rel="noopener">Isla et al. 2025, <em>Sedimentology</em></a></li><li><a href="https://doi.org/10.1016/j.earscirev.2020.103297" target="_blank" rel="noopener">Henares et al. 2020, <em>Earth-Science Reviews</em></a></li><li><a href="https://doi.org/10.1306/04041615103" target="_blank" rel="noopener">Henares et al. 2016, <em>AAPG Bulletin</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-5" hidden><h3>From loose sand to sandstone</h3><p>The composition and texture a sand inherits control how it changes during burial. Our experimental programme cements sand under controlled conditions: fine-grained layers took up about 28% calcite cement against about 6% in coarse layers under the same chemistry. Combined with microCT and digital rock models, the experiments turn observations into predictions.</p><dl><div><dt>Methods</dt><dd>Experimental diagenesis, cathodoluminescence, SEM-EDS, stable isotopes, microCT, forward modelling (Touchstone)</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1371/journal.pone.0312479" target="_blank" rel="noopener">Janßen et al. 2024, <em>PLOS ONE</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2023.106433" target="_blank" rel="noopener">Janßen et al. 2023, <em>Marine and Petroleum Geology</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2024.107044" target="_blank" rel="noopener">Salomon et al. 2024, <em>Marine and Petroleum Geology</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2013.12.004" target="_blank" rel="noopener">Henares et al. 2014, <em>Marine and Petroleum Geology</em></a></li></ul></dd></div></dl></article><article class="st-panel" id="st-6" hidden><h3>Predicting the rocks that store heat, water and CO₂</h3><p>Provenance, facies and diagenesis together give a workflow for predicting reservoir quality where wells are few. Applications run from hydrocarbon reservoirs to geothermal systems and CO₂ and hydrogen storage. Current work includes numerical diagenetic and reservoir-quality modelling of the Mesozoic of northern Bavaria for the Bavarian Environment Agency (2025–2028).</p><dl><div><dt>Methods</dt><dd>Diagenetic forward modelling, reservoir quality prediction, basin and thermal history</dd></div><div><dt>Selected papers</dt><dd><ul class="reflist"><li><a href="https://doi.org/10.1038/s43247-022-00386-w" target="_blank" rel="noopener">Vargas et al. 2022, <em>Communications Earth &amp; Environment</em></a></li><li><a href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">Ramírez et al. 2025, <em>Marine and Petroleum Geology</em></a></li><li><a href="https://doi.org/10.1144/SP386.9" target="_blank" rel="noopener">Caracciolo et al. 2013, <em>Geological Society</em></a></li></ul></dd></div></dl></article>
+    <div class="statement"><h3 class="st-h">Research statement</h3><p>Sedimentary petrology occupies a unique position among the geosciences: it is the discipline that <strong>decodes the compositional and textural information</strong> preserved in sediments and sedimentary rocks, transforming this information into quantitative constraints on the processes that shaped Earth's surface—and its deeper lithosphere—through time. Every sand grain carries a signature of its source terrane, the crustal level from which it was exhumed, and the tectonic and climatic conditions governing its journey to deposition. Sedimentary petrology provides the analytical and conceptual tools to read these signatures—and, crucially, to <strong>predict them forward</strong> under specified boundary conditions.</p>
+
+
+<p>This capacity to reconstruct both <strong>surface dynamics</strong> and <strong>crustal evolution</strong> places sedimentary petrology at a unique interface. Accretionary and unroofing processes—the progressive exhumation of deeper structural levels during orogenesis—are recorded in systematic changes in sediment composition through time. Detrital geochronology, thermochronology, and heavy mineral assemblages preserve the thermal and metamorphic histories of source terranes that have long since been eroded away. The sedimentary record thus serves as an archive of lithospheric evolution, providing constraints on processes operating at depths and timescales inaccessible through direct observation.</p>
+
+<p>By quantifying orogen-basin relationships, exhumation pathways, sediment production rates, transport mechanisms, depositional facies, and diagenetic evolution, sedimentary petrology enables us to reconstruct tectonic and climatic signals in the geological record while simultaneously providing process-based frameworks for anticipating subsurface reservoir behaviour, landscape response to climate change, and environmental system trajectories.</p>
+
+<p>My research vision is to develop <strong>predictive models of sedimentary systems</strong> that advance basic geoscientific knowledge while addressing societal challenges in climate change research, energy transition, and environmental sustainability. The future of geosciences lies in the deep integration of fundamental and applied research—and sedimentary petrology, by its nature, sits at exactly this interface.</p><details><summary>Read the full statement</summary><div class="st-body"><h3>Sediment Routing Systems and Sediment Generation</h3>
+
+<p>My research integrates <strong>Sediment Routing Systems (SRS)</strong> and <strong>Sediment Generation (SG)</strong> through <strong>Quantitative Provenance Analysis (QPA)</strong>. This integration reflects a core insight of modern sedimentary petrology: that the composition of a sediment is not merely a fingerprint of its source, but a quantitative record of the interplay among tectonics, climate, and lithology throughout the entire source-to-sink pathway—and, critically, an archive of the <strong>crustal evolution</strong> of the source terrane itself.</p>
+
+<p>Sediment Routing Systems connect all steps of the sediment journey from erosion through transfer to final deposition. Sediment Generation focuses on quantifying sediment production (Qs) from known parent rocks and predicting the compositional-textural properties of erosional products under given boundary conditions. But the source is not static: as orogens are uplifted and eroded, progressively deeper structural levels are exposed, and the sedimentary record captures this <strong>unroofing history</strong>—from supracrustal cover sequences through upper-crustal granitoids to mid-crustal metamorphic complexes. The central challenge: <em>How can we use the composition and texture of sediments to quantify both surface processes and deeper crustal evolution—and how can this knowledge be inverted to reconstruct Earth history or projected forward to predict system behaviour?</em></p>
+
+<h4>From Composition to Process</h4>
+
+<p>Traditional provenance analysis uses sediment composition to reconstruct eroded terrains through inverse modelling—working backwards from observed compositions to infer source characteristics. My work advances this by developing approaches that use compositional data to <strong>quantify the relative impacts of controlling factors</strong> on sediment generation and flux. This shift from qualitative interpretation to quantitative modelling enables:</p>
+
+<ul>
+    <li><strong>Endmember mixing models</strong> that disentangle the impacts of lithological erodibility, sand generation potential, and structural sediment connectivity (the geomorphic coupling between hillslopes and channel outlets) on observed sediment compositions</li>
+    <li><strong>Forward sediment flux models</strong> that predict Qs by integrating plate modelling, structural kinematics, paleodrainage reconstructions, and global circulation models—with results validated against compositional signatures in modern analogues</li>
+    <li><strong>Multi-proxy analytical workflows</strong> that extract complementary information from different compositional and textural parameters: framework petrography records lithological proportions and weathering intensity; heavy minerals preserve signatures of specific source lithologies and metamorphic grades; single-grain geochemistry fingerprints individual plutons or metamorphic terranes; detrital geochronology constrains source ages and magmatic episodes; and low-temperature thermochronology tracks exhumation pathways and unroofing histories, revealing the progressive exposure of deeper crustal levels through time</li>
+</ul>
+
+<p>The power of sedimentary petrology lies in this capacity to <strong>integrate multiple information streams</strong>—each recording different aspects of the source-to-sink system—into coherent, quantitative reconstructions that constrain both what happened and why.</p>
+
+<h4>Applications Across Timescales</h4>
+
+<p>I apply these approaches to both <strong>modern sedimentary systems</strong> and <strong>deep-time stratigraphy</strong>. Modern systems allow us to calibrate compositional responses to known forcing; ancient systems test whether these relationships hold under different boundary conditions and reveal how signals propagate—or are buffered, shredded, and lost—through sediment cascades into the geological record:</p>
+
+<ul>
+    <li><strong>Quantifying anthropic impacts:</strong> In the Magdalena River (Colombia)—one of the world's top-10 rivers by sediment load—we developed endmember mixing models demonstrating that lithological erodibility enhances sediment generation from sedimentary rocks by up to 40%, while low structural connectivity reduces flux from metamorphic terrains by up to 60% (<a href="https://doi.org/10.1029/2023JF007369" target="_blank" rel="noopener">Liedel et al., 2024a</a>; <a href="https://doi.org/10.1029/2023JF007379" target="_blank" rel="noopener">2024b</a>). These quantitative constraints enable separation of natural variability from human-induced modifications</li>
+    <li><strong>Transient landscapes:</strong> Work on the Sierra Nevada de Santa Marta—Earth's highest coastal range—investigates how tectonics, tropical climate, and lithology control sand generation, demonstrating that plutonic rocks constitute the majority of sediment sources despite occupying a minority of the catchment area (<a href="https://doi.org/10.1016/j.sedgeo.2021.106076" target="_blank" rel="noopener">Hatzenbühler et al., 2022</a>; <a href="https://doi.org/10.1016/j.earscirev.2025.105136" target="_blank" rel="noopener">Caracciolo et al., 2025</a>)—a finding with implications for understanding differential erosion and sediment budgets globally</li>
+    <li><strong>Deep-time reconstruction:</strong> DFG-funded research on Permian-Triassic successions in the SE Germanic Basin (<a href="https://doi.org/10.1016/j.gloplacha.2021.103631" target="_blank" rel="noopener">Caracciolo et al., 2021</a>; <a href="https://doi.org/10.1111/sed.12913" target="_blank" rel="noopener">Ravidà et al., 2021a</a>; <a href="https://doi.org/10.1016/j.gloplacha.2021.103632" target="_blank" rel="noopener">2021b</a>; <a href="https://doi.org/10.1016/j.sedgeo.2023.106408" target="_blank" rel="noopener">2023</a>) demonstrates sediment flux increasing from ~2.3 Mt/yr (Middle Permian) to ~7.4 Mt/yr (Early Triassic)—a near-tripling driven by monsoonal intensification and extensional tectonics. Ongoing parallel research in China, USA, and Argentina tests whether these findings represent a global signature of environmental recovery across the Permian-Triassic boundary</li>
+    <li><strong>Fluvial-aeolian interactions:</strong> The Namib Sand Sea (<a href="https://doi.org/10.1016/j.earscirev.2025.105247" target="_blank" rel="noopener">Caracciolo et al., 2025</a>) traces 11+ Ma of sediment generation, long-distance littoral transport from the Orange River, and aeolian reworking—demonstrating how compositional signatures survive multiple transport and storage cycles</li>
+</ul>
+
+<h4>Towards Predictive Sediment Generation Models</h4>
+
+<p>A key frontier is developing <strong>Sediment Generation Models (SGM)</strong> that work forward rather than backward—predicting the amount and compositional-textural properties of sediments that will be produced under specified tectonic, climatic, and lithological boundary conditions. This represents a fundamental shift in the discipline: from sedimentary petrology as a tool for reading Earth history to sedimentary petrology as a <strong>predictive science</strong> capable of forecasting system behaviour.</p>
+
+<p>Achieving this requires integrating geomorphology, sediment connectivity, erodibility functions, and compositional evolution into unified numerical frameworks—a goal pursued through both modern-system calibration and deep-time validation.</p>
+
+<h3>Landscape Evolution and Climate Response</h3>
+
+<p>Quaternary sedimentary archives provide high-resolution records of how landscapes and sediment fluxes respond to climatic perturbations—intensified rainfall, increased aridity, glacial-interglacial cycles. Because these archives record system behaviour under boundary conditions similar to present and future Earth, they serve as <strong>natural analogues for anticipating landscape response</strong> to ongoing climate change.</p>
+
+<p>Sedimentary petrology is essential here because it provides the compositional constraints needed to distinguish between different forcing mechanisms. A change in sediment flux might reflect increased precipitation, tectonic uplift, or vegetation change—but each leaves distinct compositional fingerprints that petrological analysis can identify. By integrating empirical petrological datasets with numerical surface process models, we can reconstruct feedbacks between erosion, transport, and deposition while building predictive analogues for hazard assessment, landscape management, and climate resilience.</p>
+
+<h3>Anthropogenic Signatures in Sedimentary Systems</h3>
+
+<p>Human activities have fundamentally altered sediment production, routing, and deposition over centuries to millennia, but the sedimentary record of these impacts remains poorly quantified. Sedimentary petrology provides the tools to <strong>fingerprint anthropogenic modifications</strong> by detecting compositional anomalies—shifts in heavy mineral assemblages reflecting mining or land-use change, geochemical signatures of industrial contamination, or textural modifications from river regulation.</p>
+
+<p>Multi-proxy provenance approaches allow us to separate human-induced changes from natural climatic variability, quantify modification magnitudes, and model how anthropogenic pressures interact with natural forcing to alter sedimentary system trajectories. This work advances predictive capacity for the Anthropocene while providing essential knowledge for environmental management and sustainable resource use.</p>
+
+<h3>From Provenance to Diagenesis: The Complete Sedimentary Record</h3>
+
+<p>A distinctive strength of sedimentary petrology is its capacity to track sediment evolution from source to burial. The composition and texture that sediments inherit from source areas, acquire during transport, and retain or modify during deposition <strong>fundamentally control their subsequent diagenetic pathways</strong>. This pre-depositional inheritance determines which minerals will dissolve, which will precipitate as cements, and how porosity-permeability will evolve during burial.</p>
+
+<p>My work demonstrates these linkages: quartz-rich sediments resist mechanical compaction while feldspar- and lithic-rich sediments are prone to chemical alteration; hydraulic sorting during deposition creates systematic compositional variations that predispose early cementation patterns; and provenance-constrained forward modelling can predict reservoir quality in frontier basins lacking well control (<a href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">Ramírez et al., 2025</a>).</p>
+
+<h4>Experimental Diagenesis and Digital Rock Physics</h4>
+
+<p>To move from observation to prediction, I supervise an experimental programme simulating early cementation under controlled conditions (<a href="https://doi.org/10.1371/journal.pone.0312479" target="_blank" rel="noopener">Janßen et al., 2024</a>). Laboratory experiments reveal that grain size strongly controls cement distribution: fine-grained layers show ~28% calcite cement versus ~6% in coarse layers under identical chemical conditions—a finding with direct implications for predicting reservoir heterogeneity.</p>
+
+<p>Integration of <strong>digital rock physics</strong> with experimental diagenesis extends these insights to reservoir scales. By combining microCT imaging with digital sedimentary petrology modelling, we simulate deposition, cementation, and compaction in 3D—predicting porosity, permeability, and mechanical behaviour where physical samples are unavailable. Compaction simulations demonstrate how early cementation stabilises grain frameworks during burial, providing quantitative constraints for reservoir quality prediction.</p>
+
+<p>These experimental and digital results directly inform <strong>carbon capture and storage (CCS)</strong> applications, constraining mineral trapping mechanisms and injectivity evolution in storage formations.</p>
+
+<h3>Applications to the Energy Transition</h3>
+
+<p>The integration of quantitative provenance analysis, sediment generation concepts, and diagenetic modelling provides a complete workflow for subsurface prediction—from surface processes controlling sediment input, through depositional architecture, to burial transformation of reservoir properties:</p>
+
+<ul>
+    <li><strong>Hydrocarbon exploration:</strong> Pre-depositional controls on reservoir quality demonstrated through Triassic analogues in Spain (<a href="https://doi.org/10.1016/j.marpetgeo.2013.12.004" target="_blank" rel="noopener">Henares et al., 2014</a>; <a href="https://doi.org/10.1306/04041615103" target="_blank" rel="noopener">2016</a>), SE Germany (<a href="https://doi.org/10.1111/sed.12913" target="_blank" rel="noopener">Ravidà et al., 2021</a>; <a href="https://doi.org/10.1016/j.sedgeo.2023.106408" target="_blank" rel="noopener">2023</a>), aeolian reservoirs in Namibia (<a href="https://doi.org/10.1016/j.marpetgeo.2024.107044" target="_blank" rel="noopener">Salomon et al., 2024</a>), and forward modelling in the Colombian Caribbean (<a href="https://doi.org/10.1016/j.marpetgeo.2025.107487" target="_blank" rel="noopener">Ramírez et al., 2025</a>)</li>
+    <li><strong>Geothermal energy:</strong> Collaboration with Prof. Carlos Vargas demonstrated that geothermal resources could cover 1.1–4.3× residential electricity demand for megacities (<a href="https://doi.org/10.1038/s43247-022-00386-w" target="_blank" rel="noopener">Vargas et al., 2022</a>—Nature Communications' 10 most influential papers, Earth Day 2022). A €500,000 LfU Bavaria project is developing reservoir models for Mesozoic successions in northern Bavaria</li>
+    <li><strong>CO₂ storage and hydrogen:</strong> Assessing reservoir suitability including fluid-rock interactions, injectivity evolution, and seal integrity—with experimental diagenesis providing quantitative constraints on mineralisation rates</li>
+</ul>
+
+<h3>Analytical Profile</h3>
+
+<p>My research integrates multiple analytical techniques, each extracting different information from the sedimentary record:</p>
+
+<ul>
+    <li><strong>Sedimentary petrography:</strong> Quantitative point-counting (Gazzi-Dickinson methodology); framework composition records source lithology proportions and weathering intensity</li>
+    <li><strong>Raman spectroscopy:</strong> Automated petrographic point-counting, heavy mineral identification, grain varietal analysis, cement characterisation, fluid inclusion analysis</li>
+    <li><strong>Heavy mineral analysis:</strong> Optical identification plus automated Raman for varietal studies; heavy minerals preserve signatures of specific source lithologies invisible in framework modes</li>
+    <li><strong>Detrital geochemistry:</strong> Bulk-rock XRF; single-grain LA-ICP-MS for amphibole, pyroxene, garnet, rutile, apatite, titanite, and chrome-spinel—fingerprinting individual source units</li>
+    <li><strong>Detrital geochronology:</strong> U-Pb dating of zircon, apatite, and rutile for provenance constraints and maximum depositional ages</li>
+    <li><strong>Low-temperature thermochronology:</strong> Fission-track and (U-Th)/He dating for reconstructing exhumation pathways, erosion rates, and unroofing histories of source terranes—providing direct constraints on the progressive exposure of deeper crustal levels</li>
+    <li><strong>Diagenetic analysis:</strong> SEM-EDS, cathodoluminescence, fluid inclusions, stable isotopes (δ¹³C, δ¹⁸O)—reconstructing burial and cementation histories</li>
+    <li><strong>Digital rock physics:</strong> MicroCT integrated with digital sedimentary petrology for 3D simulation of diagenetic processes</li>
+    <li><strong>Numerical modelling:</strong> Forward diagenetic modelling (Touchstone); sediment flux simulations (BQART); paleodrainage reconstruction</li>
+</ul></div></details></div>
+  </div>
+</section>
+</main>
+
+
+<footer><div class="wrap">GeoCaraxx is the personal site of Luca Caracciolo and not an official page of FAU. The hero image is a generative illustration of a sandstone thin section, not a photograph.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function token(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+/* ---- menu + rail ---- */
+var menuBtn = $("#menuBtn"), nav = $("#nav");
+menuBtn.addEventListener("click", function(){ var o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", function(e){ if (e.target.tagName === "A"){ nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+if ("IntersectionObserver" in window){
+  var links = $$(".rail a").concat($$(".nav a"));
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){
+    links.forEach(function(a){ var on = (a.getAttribute("href").split("#")[1] || "") === en.target.id; a.classList.toggle("on", on); if (a.parentNode === nav){ if (on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); } });
+  } }); }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("main > section").forEach(function(s){ io.observe(s); });
+}
+
+/* ---- research stations ---- */
+function setStation(n){
+  $$(".st-btn").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.st === String(n)); });
+  $$(".s-mark").forEach(function(g){ g.classList.toggle("on", g.dataset.st === String(n)); });
+  $$(".st-panel").forEach(function(p){ p.hidden = p.id !== "st-" + n; });
+}
+$$(".st-btn, .s-mark").forEach(function(el){ el.addEventListener("click", function(){ setStation(el.dataset.st); }); });
+
+/* ---- publications filter ---- */
+var q = $("#pubq"), first = $("#pubfirst");
+function filterPubs(){
+  var t = q.value.trim().toLowerCase(), f = first.checked, n = 0;
+  $$(".pubyear").forEach(function(y){ var any = false;
+    $$("li", y).forEach(function(li){ var ok = (!t || li.textContent.toLowerCase().indexOf(t) > -1) && (!f || li.dataset.first === "1"); li.hidden = !ok; if (ok){ any = true; n++; } });
+    y.hidden = !any; });
+  $("#pubcount").textContent = n + " shown"; $("#pubnone").hidden = n > 0;
+}
+if (q){ q.addEventListener("input", filterPubs); first.addEventListener("change", filterPubs); }
+
+/* ---- copy e-mail ---- */
+var copyBtn = $("#copyBtn"); if (copyBtn) copyBtn.addEventListener("click", function(){
+  var b = this, addr = $("#email").textContent;
+  function sel(){ var r = document.createRange(); r.selectNodeContents($("#email")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Address selected"; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(function(){ b.textContent = "Copied"; }, sel); else sel();
+});
+
+})();
+</script>
+</body>
+</html>
